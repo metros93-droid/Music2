@@ -1,1369 +1,1487 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko" class="h-full w-full overflow-hidden">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#070913">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="MP3변환 Pro">
-    <meta name="application-name" content="MP3변환 Pro">
-    <meta name="theme-color" content="#1a1210">
-    <title>Audio to MP3 변환기 Pro (메타데이터 & 앨범아트 보존)</title>
-
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231a100c'/%3E%3Cstop offset='50%25' stop-color='%2338241b'/%3E%3Cstop offset='100%25' stop-color='%238c582d'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffe8d6'/%3E%3Cstop offset='100%25' stop-color='%23d9b48f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='28' fill='url(%23bg)'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='url(%23gold)' stroke-width='2' stroke-opacity='0.25'/%3E%3Ctext x='50' y='43' fill='url(%23gold)' font-family='system-ui, -apple-system, sans-serif' font-weight='900' font-size='26' text-anchor='middle'%3EMP3%3C/text%3E%3Crect x='26' y='52' width='48' height='20' rx='10' fill='url(%23gold)'/%3E%3Ctext x='50' y='66.5' fill='%23160d0b' font-family='system-ui, sans-serif' font-weight='900' font-size='13' text-anchor='middle' letter-spacing='1'%3EPRO%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231a100c'/%3E%3Cstop offset='50%25' stop-color='%2338241b'/%3E%3Cstop offset='100%25' stop-color='%238c582d'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffe8d6'/%3E%3Cstop offset='100%25' stop-color='%23d9b48f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='28' fill='url(%23bg)'/%3E%3Ccircle cx='50' cy='50' r='42' fill='none' stroke='url(%23gold)' stroke-width='2' stroke-opacity='0.25'/%3E%3Ctext x='50' y='43' fill='url(%23gold)' font-family='system-ui, sans-serif' font-weight='900' font-size='26' text-anchor='middle'%3EMP3%3C/text%3E%3Crect x='26' y='52' width='48' height='20' rx='10' fill='url(%23gold)'/%3E%3Ctext x='50' y='66.5' fill='%23160d0b' font-family='system-ui, sans-serif' font-weight='900' font-size='13' text-anchor='middle' letter-spacing='1'%3EPRO%3C/text%3E%3C/svg%3E">
-
+    <meta name="apple-mobile-web-app-title" content="TeD music">
+    
+    <!-- Neon Gradient App Icon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2306b6d4'/><stop offset='50%' stop-color='%23a855f7'/><stop offset='100%' stop-color='%23ec4899'/></linearGradient></defs><rect width='512' height='512' rx='120' fill='%23070913'/><rect x='16' y='16' width='480' height='480' rx='108' fill='url(%23bg)' opacity='0.15'/><path d='M192 144 L368 256 L192 368 Z' fill='url(%23bg)'/><circle cx='380' cy='140' r='12' fill='%2322d3ee'/><circle cx='130' cy='370' r='16' fill='%23e879f9'/></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='bg' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2306b6d4'/><stop offset='50%' stop-color='%23a855f7'/><stop offset='100%' stop-color='%23ec4899'/></linearGradient></defs><rect width='512' height='512' rx='120' fill='%23070913'/><rect x='16' y='16' width='480' height='480' rx='108' fill='url(%23bg)' opacity='0.15'/><path d='M192 144 L368 256 L192 368 Z' fill='url(%23bg)'/><circle cx='380' cy='140' r='12' fill='%2322d3ee'/><circle cx='130' cy='370' r='16' fill='%23e879f9'/></svg>">
+    <link rel="manifest" href="manifest.json">
+    
+    <title>TeD music v1.7</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: radial-gradient(circle at top, #2b1f1d 0%, #1a1210 60%, #0d0807 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        :root, html, body {
+            background-color: #070913 !important;
+            color: #f3f4f6;
             margin: 0;
-            color: #f3e8dc;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        .glass-panel {
-            background: rgba(26, 18, 15, 0.90);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(217, 180, 143, 0.15);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(217, 180, 143, 0.08);
+
+        body {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 100vh;
+            height: 100dvh;
         }
-        .glass-card {
-            background: rgba(41, 28, 23, 0.7);
-            border: 1px solid rgba(217, 180, 143, 0.10);
-        }
-        .drag-active {
-            border-color: #d9b48f !important;
-            background: rgba(217, 180, 143, 0.15) !important;
-        }
+
         input[type=range] {
             -webkit-appearance: none;
+            width: 100%;
             background: transparent;
-        }
-        input[type=range]:focus {
-            outline: none;
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
             height: 16px;
             width: 16px;
             border-radius: 50%;
-            background: #d9b48f;
+            background: #22d3ee;
             cursor: pointer;
             margin-top: -6px;
-            box-shadow: 0 0 10px rgba(217, 180, 143, 0.6);
-            transition: transform 0.15s, background-color 0.2s;
-        }
-        input[type=range]::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-            background: #f3e8dc;
+            box-shadow: 0 0 12px #22d3ee, 0 0 20px #a855f7;
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 4px;
             cursor: pointer;
-            background: #422e26;
+            background: rgba(255, 255, 255, 0.15);
             border-radius: 2px;
         }
-        ::-webkit-scrollbar {
-            width: 5px;
+        input[type=range]:focus {
+            outline: none;
         }
-        ::-webkit-scrollbar-track {
-            background: rgba(26, 18, 15, 0.6);
-            border-radius: 6px;
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
-        ::-webkit-scrollbar-thumb {
-            background: #593f34;
-            border-radius: 6px;
+        .animate-spin-slow {
+            animation: spin-slow 14s linear infinite;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #785748;
+        .paused-spin {
+            animation-play-state: paused;
+        }
+
+        .neon-ring-outer {
+            padding: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #06b6d4, #a855f7, #ec4899);
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.4), 0 0 50px rgba(168, 85, 247, 0.3);
+            transition: box-shadow 0.5s ease;
+        }
+        .neon-ring-outer.playing {
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.6), 0 0 70px rgba(236, 72, 153, 0.5);
+        }
+
+        .playlist-open {
+            transform: translateX(0%);
+        }
+        .playlist-closed {
+            transform: translateX(100%);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .mask-image-y {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+        }
+
+        .lyric-line { 
+            transition: all 0.3s ease; 
+            transform-origin: center;
+        }
+        .lyric-active { 
+            color: #22d3ee; 
+            font-weight: 700; 
+            transform: scale(1.12); 
+            text-shadow: 0 0 12px rgba(34, 211, 238, 0.6), 0 0 20px rgba(232, 121, 249, 0.4);
         }
     </style>
 </head>
-<body class="p-2 sm:p-4">
+<body class="font-sans h-full w-full overflow-hidden flex flex-col justify-between relative bg-[#070913] max-w-[440px] mx-auto border-x border-white/5">
 
-    <div class="glass-panel w-full max-w-2xl rounded-2xl p-3.5 sm:p-5 text-stone-100 transition-all my-auto">
-        <div class="flex items-center justify-between border-b border-[#38261e] pb-2.5 mb-3">
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#8c582d] via-[#38241b] to-[#1a100c] p-0.5 border border-[#d9b48f]/30 flex items-center justify-center shadow-md shadow-[#0d0807]">
-                    <svg viewBox="0 0 100 100" class="w-full h-full">
-                        <text x="50" y="43" fill="#d9b48f" font-family="system-ui, sans-serif" font-weight="900" font-size="26" text-anchor="middle">MP3</text>
-                        <rect x="26" y="52" width="48" height="20" rx="10" fill="#d9b48f"/>
-                        <text x="50" y="66.5" fill="#160d0b" font-family="system-ui, sans-serif" font-weight="900" font-size="13" text-anchor="middle" letter-spacing="1">PRO</text>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-lg sm:text-xl font-black tracking-tight text-[#f3e8dc]">MP3 변환기 <span class="text-[#d9b48f]">Pro</span></h1>
-                    <p class="text-[11px] text-stone-400">ID3 태그(제목·아티스트·앨범·연도) 및 앨범 커버 자동 보존</p>
-                </div>
-            </div>
-            <button id="run-opus-test-btn" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-[#291c17] hover:bg-[#3a2720] text-[#d9b48f] border border-[#543a2e] transition-colors flex items-center gap-1.5" title="가상 Opus 음원 및 ID3 태그 인코딩/검증 테스트 실행">
-                <i class="fa-solid fa-flask-vial"></i>
-                <span>Opus 태그 테스트</span>
+    <div class="absolute -top-24 -left-24 w-72 h-72 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-fuchsia-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Top Bar Header -->
+    <header class="flex justify-between items-center px-6 py-2 bg-transparent z-10 w-full flex-shrink-0 pt-[calc(0.5rem+env(safe-area-inset-top))]">
+        <div class="flex items-center gap-2">
+            <button id="btnLoadMusic" class="text-gray-300 hover:text-white transition-all p-2 rounded-full backdrop-blur-md bg-white/5 border border-white/10 hover:border-cyan-500/50" title="음악 추가">
+                <i class="fas fa-folder-plus text-base"></i>
+            </button>
+            <button id="btnInstallApp" class="text-cyan-400 hover:text-cyan-300 transition-all p-2 rounded-full backdrop-blur-md bg-white/5 border border-white/10 flex items-center justify-center" title="홈 화면에 설치">
+                <i class="fas fa-mobile-screen-button text-base"></i>
             </button>
         </div>
-
-        <div id="drop-zone" class="border-2 border-dashed border-[#473229] hover:border-[#d9b48f]/80 rounded-xl p-3.5 sm:p-4 transition-all duration-200 cursor-pointer bg-[#160d0b]/60 hover:bg-[#261814]/70 flex items-center justify-center gap-3 text-center group">
-            <div class="w-9 h-9 rounded-full bg-[#d9b48f]/10 text-[#d9b48f] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
-                <i class="fa-solid fa-cloud-arrow-up text-lg" id="file-icon"></i>
-            </div>
-            <div class="text-left">
-                <p class="text-[#f3e8dc] font-bold text-xs sm:text-sm">오디오 파일 드래그 또는 클릭하여 선택</p>
-                <p class="text-[11px] text-stone-400">다중 선택 지원 (.ogg, .opus, .m4a, .wav, .aac, .flac 등)</p>
-            </div>
-            <input type="file" id="file-input" accept="audio/*,.ogg,.opus,.m4a,.wav,.aac,.flac" multiple class="hidden">
-        </div>
-
-        <div id="global-options" class="mt-3 flex flex-col gap-2.5 glass-card p-3 sm:p-4 rounded-xl text-left">
-            <div class="flex items-center justify-between font-bold text-xs text-stone-300 pb-1.5 border-b border-[#38261e]">
-                <span><i class="fa-solid fa-sliders text-[#d9b48f] mr-1.5"></i> 변환 & 음량 설정</span>
-                <span id="file-count-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#1c120f] text-stone-300 border border-[#38261e]">파일 0개</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="bg-[#1a110e]/90 p-2.5 rounded-lg border border-[#38261e]">
-                    <div class="flex justify-between items-center mb-1.5">
-                        <label for="target-db-slider" class="text-[11px] font-bold text-stone-300"><i class="fa-solid fa-wand-magic-sparkles text-[#d9b48f] mr-1"></i>목표 평균 음량</label>
-                        <span id="target-db-text" class="text-[11px] font-extrabold text-[#f3e8dc] bg-[#3d271d] px-1.5 py-0.5 rounded border border-[#634233]">-12.0 dBFS</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <input type="range" id="target-db-slider" min="-17.0" max="-11.0" step="0.1" value="-12.0" class="w-full transition-opacity">
-                        <label class="relative inline-flex items-center cursor-pointer flex-shrink-0" title="음량 조절 On/Off">
-                            <input type="checkbox" id="volume-toggle" class="sr-only peer">
-                            <div class="w-8 h-4 bg-stone-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-600 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#c99a6e]"></div>
-                        </label>
-                    </div>
-                    <div class="flex justify-between text-[9px] text-stone-400 mt-0.5 font-medium pr-10">
-                        <span>-17 dB (작게)</span>
-                        <span>-14 dB (표준)</span>
-                        <span>-11 dB (최대)</span>
-                    </div>
-                </div>
-
-                <div class="bg-[#1a110e]/90 p-2.5 rounded-lg border border-[#38261e] flex flex-col justify-between">
-                    <label for="bitrate-select" class="text-[11px] font-bold text-stone-300 mb-1"><i class="fa-solid fa-compact-disc text-[#d9b48f] mr-1"></i> MP3 음질 선택</label>
-                    <select id="bitrate-select" class="bg-[#120a08] border border-[#38261e] text-[#f3e8dc] text-xs rounded-lg focus:ring-[#d9b48f] focus:border-[#d9b48f] block w-full p-1.5 outline-none cursor-pointer font-medium">
-                        <option value="128">128 kbps (표준 용량 절약)</option>
-                        <option value="192">192 kbps (고음질)</option>
-                        <option value="256">256 kbps (초고음질)</option>
-                        <option value="320" selected>320 kbps (최고 음질 - 추천)</option>
-                    </select>
-                </div>
-            </div>
-
-            <p id="clipping-warning" class="text-[11px] text-rose-400 font-medium hidden flex items-center gap-1.5">
-                <i class="fa-solid fa-triangle-exclamation"></i> 주의: 일부 음원에서 소리가 깨질 수 있습니다.
-            </p>
-        </div>
-
-        <div id="file-list-container" class="mt-3 hidden">
-            <div class="flex justify-between items-center mb-1.5 px-1">
-                <span class="text-[11px] font-bold text-[#d9b48f] uppercase tracking-wider">변환 목록 &amp; MP3 태그(제목·아티스트·앨범·연도·커버)</span>
-                <button id="clear-all-btn" type="button" class="text-[11px] text-stone-400 hover:text-rose-400 font-medium transition-colors">
-                    <i class="fa-solid fa-trash-can mr-1"></i>전체 삭제
-                </button>
-            </div>
-
-            <div id="file-list" class="max-h-72 sm:max-h-80 overflow-y-auto flex flex-col gap-2 pr-1"></div>
-        </div>
-
-        <div id="action-area" class="mt-3">
-            <button id="convert-btn" type="button" disabled class="w-full bg-gradient-to-r from-[#b58253] to-[#8c582d] hover:from-[#c99a6e] hover:to-[#a06937] disabled:opacity-40 disabled:cursor-not-allowed text-[#120a08] font-black py-2.5 px-5 rounded-xl transition-all transform hover:scale-[1.01] active:scale-[0.99] shadow-md shadow-[#0d0807]/40 flex items-center justify-center gap-2 text-sm">
-                <i class="fa-solid fa-bolt"></i> <span id="convert-btn-text">파일을 추가해 주세요</span>
-            </button>
-
-            <div id="progress-container" class="mt-3 hidden glass-card p-3 rounded-xl">
-                <div class="flex justify-between text-xs font-bold text-stone-300 mb-1">
-                    <span id="progress-status"><i class="fa-solid fa-spinner fa-spin text-[#d9b48f] mr-1"></i>일괄 변환 처리 중...</span>
-                    <span id="progress-text" class="text-[#d9b48f] font-mono">0%</span>
-                </div>
-                <div class="w-full bg-[#120a08] rounded-full h-2.5 p-0.5 border border-[#38261e]">
-                    <div id="progress-bar" class="bg-gradient-to-r from-[#d9b48f] to-[#b58253] h-1.5 rounded-full transition-all duration-200" style="width: 0%"></div>
-                </div>
-            </div>
-
-            <div id="download-group" class="mt-3 hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button id="download-zip-btn" type="button" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-xl transition-all transform hover:scale-[1.01] active:scale-[0.99] shadow-md shadow-emerald-950/40 flex items-center justify-center gap-2 text-xs sm:text-sm">
-                    <i class="fa-solid fa-file-zipper"></i> 전체 ZIP 다운로드
-                </button>
-                <button id="download-all-btn" type="button" class="w-full bg-[#291c17] hover:bg-[#38261e] text-stone-200 font-bold py-2.5 px-4 rounded-xl transition-all transform hover:scale-[1.01] active:scale-[0.99] shadow-md border border-[#4a3329] flex items-center justify-center gap-2 text-xs sm:text-sm">
-                    <i class="fa-solid fa-download"></i> 개별 모두 다운로드
-                </button>
-            </div>
-        </div>
-
-        <div id="message-box" class="mt-3 text-xs font-medium rounded-xl p-3 hidden transition-all"></div>
-
-        <div id="test-log-panel" class="mt-3 hidden glass-card p-3 rounded-xl border border-[#d9b48f]/40">
-            <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold text-[#d9b48f]"><i class="fa-solid fa-vial-circle-check mr-1"></i>Opus &amp; MP3 ID3 태그 진단 결과</span>
-                <button id="close-test-log-btn" type="button" class="text-[10px] text-stone-400 hover:text-stone-200">닫기</button>
-            </div>
-            <pre id="test-log-output" class="text-[10px] leading-relaxed text-stone-200 bg-[#120a08] p-2.5 rounded-lg overflow-x-auto whitespace-pre-wrap font-mono"></pre>
-        </div>
-    </div>
-
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                try {
-                    const swCode = `
-                        const CACHE_NAME = 'mp3-pro-v7';
-                        self.addEventListener('install', () => self.skipWaiting());
-                        self.addEventListener('activate', (event) => event.waitUntil(clients.claim()));
-                        self.addEventListener('fetch', (event) => {
-                            event.respondWith(
-                                caches.match(event.request).then((response) => response || fetch(event.request).catch(() => caches.match('./')))
-                            );
-                        });
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'text/javascript' });
-                    const swUrl = URL.createObjectURL(swBlob);
-                    navigator.serviceWorker.register(swUrl).catch(() => {});
-                } catch (err) {
-                    console.warn('ServiceWorker 등록 건너뜀:', err);
-                }
-            });
-        }
-    </script>
-
-    <script>
-        const dropZone = document.getElementById('drop-zone');
-        const fileInput = document.getElementById('file-input');
-        const fileListContainer = document.getElementById('file-list-container');
-        const fileList = document.getElementById('file-list');
-        const fileCountBadge = document.getElementById('file-count-badge');
-        const clearAllBtn = document.getElementById('clear-all-btn');
-
-        const volumeToggle = document.getElementById('volume-toggle');
-        const targetDbSlider = document.getElementById('target-db-slider');
-        const targetDbText = document.getElementById('target-db-text');
-        const bitrateSelect = document.getElementById('bitrate-select');
-        const clippingWarning = document.getElementById('clipping-warning');
-
-        const convertBtn = document.getElementById('convert-btn');
-        const convertBtnText = document.getElementById('convert-btn-text');
-        const progressContainer = document.getElementById('progress-container');
-        const progressBar = document.getElementById('progress-bar');
-        const progressText = document.getElementById('progress-text');
-        const progressStatus = document.getElementById('progress-status');
-
-        const downloadGroup = document.getElementById('download-group');
-        const downloadZipBtn = document.getElementById('download-zip-btn');
-        const downloadAllBtn = document.getElementById('download-all-btn');
-        const messageBox = document.getElementById('message-box');
-
-        const runOpusTestBtn = document.getElementById('run-opus-test-btn');
-        const testLogPanel = document.getElementById('test-log-panel');
-        const testLogOutput = document.getElementById('test-log-output');
-        const closeTestLogBtn = document.getElementById('close-test-log-btn');
-
-        let filesData = [];
-        let isProcessing = false;
-
-        function showMessage(msg, type = 'error') {
-            if (!messageBox) return;
-            messageBox.classList.remove('hidden', 'bg-red-950/80', 'text-red-300', 'border-red-800', 'bg-emerald-950/80', 'text-emerald-300', 'border-emerald-800');
-            if (type === 'success') {
-                messageBox.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-800');
-            } else {
-                messageBox.classList.add('bg-red-950/80', 'text-red-300', 'border', 'border-red-800');
-            }
-            messageBox.innerHTML = msg;
-        }
-
-        function hideMessage() {
-            if (!messageBox) return;
-            messageBox.classList.add('hidden');
-            messageBox.innerHTML = '';
-        }
-
-        function ampToDb(amp) {
-            if (!amp || amp <= 0) return -100;
-            return 20 * Math.log10(amp);
-        }
-
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function calculateAudioStats(audioBuffer) {
-            const channels = audioBuffer.numberOfChannels;
-            let totalSumSquares = 0;
-            let totalSamples = 0;
-            let maxPeak = 0;
-
-            for (let c = 0; c < channels; c++) {
-                const data = audioBuffer.getChannelData(c);
-                const step = Math.max(1, Math.floor(data.length / 100000));
-                for (let i = 0; i < data.length; i += step) {
-                    const sample = Math.abs(data[i]);
-                    if (sample > maxPeak) maxPeak = sample;
-                    totalSumSquares += sample * sample;
-                    totalSamples++;
-                }
-            }
-            return {
-                rms: Math.sqrt(totalSumSquares / Math.max(1, totalSamples)),
-                peak: maxPeak
-            };
-        }
-
-        function getEffectiveMultiplierForFile(item) {
-            if (volumeToggle.checked && item.originalRms && item.originalRms > 0) {
-                const targetDb = parseFloat(targetDbSlider.value);
-                const itemDb = ampToDb(item.originalRms);
-                const mult = Math.pow(10, (targetDb - itemDb) / 20);
-                return Math.min(10.0, Math.max(0.1, mult));
-            }
-            return 1.0;
-        }
-
-        function parseMetadataFromFileName(fileName) {
-            const cleanBase = String(fileName || '')
-                .replace(/\.[^/.]+$/, '')
-                .replace(/\s*\[(official|lyric|audio|mv|hd|4k)[^\]]*\]/gi, '')
-                .replace(/\s*\((official\s*(music\s*)?video|lyric\s*video|audio|hd|remaster(ed)?)\)/gi, '')
-                .trim();
-
-            const dashParts = cleanBase.split(/\s+-\s+/);
-            if (dashParts.length >= 2) {
-                return {
-                    artist: dashParts[0].trim(),
-                    title: dashParts.slice(1).join(' - ').trim()
-                };
-            }
-            return {
-                artist: '',
-                title: cleanBase
-            };
-        }
-
-        function parseOggOpusFallbackMetadata(arrayBuffer) {
-            const result = {
-                title: '',
-                artist: '',
-                album: '',
-                year: '',
-                genre: '',
-                picture: null,
-                rawFoundKeys: []
-            };
-            try {
-                const bytes = new Uint8Array(arrayBuffer);
-                const asciiDecoder = new TextDecoder('ascii', { fatal: false });
-                const utf8Decoder = new TextDecoder('utf-8', { fatal: false });
-
-                const comments = {};
-                let pos = 0;
-
-                const oggStreamChunks = [];
-                while (pos + 27 <= bytes.length) {
-                    const magic = asciiDecoder.decode(bytes.subarray(pos, pos + 4));
-                    if (magic !== 'OggS') {
-                        pos++;
-                        continue;
-                    }
-                    const pageSegments = bytes[pos + 26];
-                    const segTableStart = pos + 27;
-                    if (segTableStart + pageSegments > bytes.length) break;
-
-                    let payloadLen = 0;
-                    for (let i = 0; i < pageSegments; i++) {
-                        payloadLen += bytes[segTableStart + i];
-                    }
-                    const payloadStart = segTableStart + pageSegments;
-                    if (payloadStart + payloadLen > bytes.length) break;
-
-                    oggStreamChunks.push(bytes.subarray(payloadStart, payloadStart + payloadLen));
-                    pos = payloadStart + payloadLen;
-                }
-
-                const totalStreamLen = oggStreamChunks.reduce((sum, c) => sum + c.length, 0);
-                const stream = new Uint8Array(totalStreamLen);
-                let offset = 0;
-                for (const chunk of oggStreamChunks) {
-                    stream.set(chunk, offset);
-                    offset += chunk.length;
-                }
-
-                let tagsOffset = -1;
-                for (let i = 0; i + 8 < stream.length; i++) {
-                    if (
-                        stream[i] === 0x4F && stream[i + 1] === 0x70 && stream[i + 2] === 0x75 && stream[i + 3] === 0x73 &&
-                        stream[i + 4] === 0x54 && stream[i + 5] === 0x61 && stream[i + 6] === 0x67 && stream[i + 7] === 0x73
-                    ) {
-                        tagsOffset = i + 8;
-                        break;
-                    }
-                }
-
-                if (tagsOffset >= 0 && tagsOffset + 4 <= stream.length) {
-                    const sView = new DataView(stream.buffer, stream.byteOffset, stream.byteLength);
-                    let p = tagsOffset;
-                    const vendorLen = sView.getUint32(p, true);
-                    p += 4 + vendorLen;
-
-                    if (p + 4 <= stream.length) {
-                        const userCommentListLength = sView.getUint32(p, true);
-                        p += 4;
-
-                        for (let c = 0; c < userCommentListLength && p + 4 <= stream.length; c++) {
-                            const commentLen = sView.getUint32(p, true);
-                            p += 4;
-                            if (commentLen < 0 || p + commentLen > stream.length) break;
-
-                            const rawEntry = utf8Decoder.decode(stream.subarray(p, p + commentLen));
-                            p += commentLen;
-
-                            const eqIdx = rawEntry.indexOf('=');
-                            if (eqIdx > 0) {
-                                const key = rawEntry.slice(0, eqIdx).toUpperCase().trim();
-                                const val = rawEntry.slice(eqIdx + 1).trim();
-                                result.rawFoundKeys.push(`${key}=${key === 'METADATA_BLOCK_PICTURE' ? `[base64:${val.length}B]` : val}`);
-                                if (!comments[key]) comments[key] = val;
-                            }
-                        }
-                    }
-                }
-
-                result.title = comments.TITLE || '';
-                result.artist = comments.ARTIST || comments.ALBUMARTIST || '';
-                result.album = comments.ALBUM || '';
-                result.year = comments.DATE || comments.YEAR || '';
-                result.genre = comments.GENRE || '';
-
-                if (comments.METADATA_BLOCK_PICTURE) {
-                    const cleanB64 = comments.METADATA_BLOCK_PICTURE.replace(/[^A-Za-z0-9+/=]/g, '');
-                    const binaryStr = atob(cleanB64);
-                    const flacPicBytes = new Uint8Array(binaryStr.length);
-                    for (let i = 0; i < binaryStr.length; i++) {
-                        flacPicBytes[i] = binaryStr.charCodeAt(i);
-                    }
-                    const parsedPic = parseFlacPictureBlock(flacPicBytes);
-                    if (parsedPic) {
-                        result.picture = parsedPic;
-                    }
-                }
-            } catch (e) {
-                console.warn('Opus 보조 메타데이터 파싱 실패:', e);
-            }
-            return result;
-        }
-
-        function parseFlacPictureBlock(buf) {
-            try {
-                if (!buf || buf.length < 32) return null;
-                const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-                let pos = 0;
-
-                const picType = view.getUint32(pos, false); pos += 4;
-                const mimeLen = view.getUint32(pos, false); pos += 4;
-                if (pos + mimeLen > buf.length) return null;
-                const mime = new TextDecoder('ascii').decode(buf.subarray(pos, pos + mimeLen)) || 'image/jpeg';
-                pos += mimeLen;
-
-                const descLen = view.getUint32(pos, false); pos += 4;
-                if (pos + descLen > buf.length) return null;
-                pos += descLen;
-
-                pos += 16;
-                if (pos + 4 > buf.length) return null;
-                const dataLen = view.getUint32(pos, false); pos += 4;
-                if (pos + dataLen > buf.length) return null;
-
-                const imgData = buf.subarray(pos, pos + dataLen);
-                return {
-                    data: Array.from(imgData),
-                    format: mime,
-                    type: picType
-                };
-            } catch (e) {
-                return null;
-            }
-        }
-
-        async function extractMetadata(file, arrayBuffer) {
-            const mediaTags = await new Promise((resolve) => {
-                if (!window.jsmediatags) return resolve(null);
-                let settled = false;
-                const timer = setTimeout(() => {
-                    if (!settled) {
-                        settled = true;
-                        resolve(null);
-                    }
-                }, 1800);
-
-                try {
-                    window.jsmediatags.read(file, {
-                        onSuccess: (tag) => {
-                            if (!settled) {
-                                settled = true;
-                                clearTimeout(timer);
-                                resolve(tag && tag.tags ? tag.tags : null);
-                            }
-                        },
-                        onError: () => {
-                            if (!settled) {
-                                settled = true;
-                                clearTimeout(timer);
-                                resolve(null);
-                            }
-                        }
-                    });
-                } catch (e) {
-                    if (!settled) {
-                        settled = true;
-                        clearTimeout(timer);
-                        resolve(null);
-                    }
-                }
-            });
-
-            const fallback = parseOggOpusFallbackMetadata(arrayBuffer);
-            const fromFileName = parseMetadataFromFileName(file.name);
-            const rawArtist = mediaTags && mediaTags.artist
-                ? (Array.isArray(mediaTags.artist) ? mediaTags.artist.join(', ') : String(mediaTags.artist))
-                : '';
-
-            let picture = null;
-            if (mediaTags && mediaTags.picture && mediaTags.picture.data && mediaTags.picture.data.length > 0) {
-                picture = {
-                    data: mediaTags.picture.data,
-                    format: mediaTags.picture.format || 'image/jpeg'
-                };
-            } else if (fallback.picture && fallback.picture.data && fallback.picture.data.length > 0) {
-                picture = fallback.picture;
-            }
-
-            let coverUrl = null;
-            if (picture) {
-                try {
-                    const uint8 = new Uint8Array(picture.data);
-                    const blob = new Blob([uint8], { type: picture.format || 'image/jpeg' });
-                    coverUrl = URL.createObjectURL(blob);
-                } catch (e) {
-                    coverUrl = null;
-                }
-            }
-
-            const resolvedTitle = (mediaTags && mediaTags.title)
-                ? String(mediaTags.title).trim()
-                : (fallback.title || fromFileName.title || file.name.replace(/\.[^/.]+$/, ''));
-
-            const resolvedArtist = rawArtist.trim() || fallback.artist || fromFileName.artist || '';
-
-            return {
-                title: resolvedTitle,
-                artist: resolvedArtist,
-                album: (mediaTags && mediaTags.album) ? String(mediaTags.album).trim() : (fallback.album || ''),
-                year: (mediaTags && mediaTags.year) ? String(mediaTags.year).trim() : (fallback.year || ''),
-                genre: (mediaTags && mediaTags.genre) ? String(mediaTags.genre).trim() : (fallback.genre || ''),
-                picture,
-                coverUrl,
-                sourceSummary: {
-                    opusTagsFound: fallback.rawFoundKeys.length > 0,
-                    opusRawKeys: fallback.rawFoundKeys,
-                    jsmediatagsTitle: mediaTags?.title || '',
-                    jsmediatagsArtist: rawArtist || ''
-                }
-            };
-        }
-
-        function stripLeadingId3Header(bytes) {
-            if (!bytes || bytes.length < 10) return bytes;
-            if (bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33) {
-                const size =
-                    ((bytes[6] & 0x7f) << 21) |
-                    ((bytes[7] & 0x7f) << 14) |
-                    ((bytes[8] & 0x7f) << 7) |
-                    (bytes[9] & 0x7f);
-                const totalTagSize = 10 + size + (bytes[5] & 0x10 ? 10 : 0);
-                if (totalTagSize > 0 && totalTagSize < bytes.length) {
-                    return bytes.subarray(totalTagSize);
-                }
-            }
-            return bytes;
-        }
-
-        function encodeSyncSafeInt(val) {
-            return [
-                (val >> 21) & 0x7f,
-                (val >> 14) & 0x7f,
-                (val >> 7) & 0x7f,
-                val & 0x7f
-            ];
-        }
-
-        function encodeUint32BE(val) {
-            return [
-                (val >>> 24) & 0xff,
-                (val >>> 16) & 0xff,
-                (val >>> 8) & 0xff,
-                val & 0xff
-            ];
-        }
-
-        function encodeUtf16LeWithBom(str) {
-            const text = String(str || '');
-            const out = [0xff, 0xfe];
-            for (let i = 0; i < text.length; i++) {
-                const code = text.charCodeAt(i);
-                out.push(code & 0xff, (code >> 8) & 0xff);
-            }
-            return new Uint8Array(out);
-        }
-
-        function buildId3v23Frame(frameId, payloadBytes) {
-            const idBytes = [
-                frameId.charCodeAt(0),
-                frameId.charCodeAt(1),
-                frameId.charCodeAt(2),
-                frameId.charCodeAt(3)
-            ];
-            const sizeBytes = encodeUint32BE(payloadBytes.length);
-            const frame = new Uint8Array(10 + payloadBytes.length);
-            frame.set(idBytes, 0);
-            frame.set(sizeBytes, 4);
-            frame[8] = 0x00;
-            frame[9] = 0x00;
-            frame.set(payloadBytes, 10);
-            return frame;
-        }
-
-        function buildTextFrame(frameId, value) {
-            const text = String(value || '').trim();
-            if (!text) return null;
-            const encoded = encodeUtf16LeWithBom(text);
-            const payload = new Uint8Array(1 + encoded.length);
-            payload[0] = 0x01;
-            payload.set(encoded, 1);
-            return buildId3v23Frame(frameId, payload);
-        }
-
-        function detectImageMimeAndBytes(picture) {
-            if (!picture || !picture.data || picture.data.length === 0) return null;
-            const bytes = picture.data instanceof Uint8Array
-                ? new Uint8Array(picture.data)
-                : Uint8Array.from(picture.data);
-            if (bytes.length < 4) return null;
-
-            let mime = String(picture.format || '').toLowerCase();
-            if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
-                mime = 'image/png';
-            } else if (bytes[0] === 0xff && bytes[1] === 0xd8) {
-                mime = 'image/jpeg';
-            } else if (!mime.startsWith('image/')) {
-                mime = 'image/jpeg';
-            }
-            return { mime, bytes };
-        }
-
-        function buildApicFrame(picture) {
-            const img = detectImageMimeAndBytes(picture);
-            if (!img) return null;
-
-            const mimeBytes = [];
-            for (let i = 0; i < img.mime.length; i++) {
-                mimeBytes.push(img.mime.charCodeAt(i) & 0xff);
-            }
-
-            const payloadLen = 1 + mimeBytes.length + 1 + 1 + 1 + img.bytes.length;
-            const payload = new Uint8Array(payloadLen);
-            let p = 0;
-            payload[p++] = 0x00;
-            payload.set(mimeBytes, p);
-            p += mimeBytes.length;
-            payload[p++] = 0x00;
-            payload[p++] = 0x03;
-            payload[p++] = 0x00;
-            payload.set(img.bytes, p);
-
-            return buildId3v23Frame('APIC', payload);
-        }
-
-        function embedId3Tags(mp3Uint8Array, meta) {
-            const cleanAudioBytes = stripLeadingId3Header(mp3Uint8Array);
-            const rawCopy = new Uint8Array(cleanAudioBytes.length);
-            rawCopy.set(cleanAudioBytes);
-
-            if (!meta) {
-                return new Blob([rawCopy], { type: 'audio/mpeg' });
-            }
-
-            const frames = [];
-            const titleFrame = buildTextFrame('TIT2', meta.title);
-            if (titleFrame) frames.push(titleFrame);
-
-            const artistStr = Array.isArray(meta.artist) ? meta.artist.join(' / ') : meta.artist;
-            const artistFrame = buildTextFrame('TPE1', artistStr);
-            if (artistFrame) frames.push(artistFrame);
-
-            const albumFrame = buildTextFrame('TALB', meta.album);
-            if (albumFrame) frames.push(albumFrame);
-
-            if (meta.year && String(meta.year).trim()) {
-                const yearMatch = String(meta.year).match(/\d{4}/);
-                const yearFrame = buildTextFrame('TYER', yearMatch ? yearMatch[0] : String(meta.year).trim());
-                if (yearFrame) frames.push(yearFrame);
-            }
-
-            const genreFrame = buildTextFrame('TCON', meta.genre);
-            if (genreFrame) frames.push(genreFrame);
-
-            const apicFrame = buildApicFrame(meta.picture);
-            if (apicFrame) frames.push(apicFrame);
-
-            if (frames.length === 0) {
-                return new Blob([rawCopy], { type: 'audio/mpeg' });
-            }
-
-            const framesTotalSize = frames.reduce((sum, f) => sum + f.length, 0);
-            const header = new Uint8Array(10);
-            header[0] = 0x49;
-            header[1] = 0x44;
-            header[2] = 0x33;
-            header[3] = 0x03;
-            header[4] = 0x00;
-            header[5] = 0x00;
-            header.set(encodeSyncSafeInt(framesTotalSize), 6);
-
-            const taggedMp3 = new Uint8Array(10 + framesTotalSize + rawCopy.length);
-            taggedMp3.set(header, 0);
-            let offset = 10;
-            for (const f of frames) {
-                taggedMp3.set(f, offset);
-                offset += f.length;
-            }
-            taggedMp3.set(rawCopy, offset);
-
-            return new Blob([taggedMp3], { type: 'audio/mpeg' });
-        }
-
-        targetDbSlider.addEventListener('input', (e) => {
-            if (!volumeToggle.checked) {
-                volumeToggle.checked = true;
-            }
-            const targetDb = parseFloat(e.target.value);
-            targetDbText.textContent = `${targetDb.toFixed(1)} dBFS`;
-            updateClippingStatus();
-            renderFileList();
-        });
-
-        volumeToggle.addEventListener('change', () => {
-            updateClippingStatus();
-            renderFileList();
-        });
-
-        function updateClippingStatus() {
-            if (!volumeToggle.checked) {
-                clippingWarning.classList.add('hidden');
-                return;
-            }
-
-            const clippingFiles = filesData.filter(f => {
-                if (!f.maxPeak) return false;
-                const mult = getEffectiveMultiplierForFile(f);
-                return (f.maxPeak * mult > 1.0);
-            });
-
-            if (clippingFiles.length > 0) {
-                clippingWarning.className = "text-[11px] text-rose-400 font-bold flex items-center gap-1.5";
-                clippingWarning.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-400 animate-pulse"></i> 주의: 설정한 목표 음량(${targetDbSlider.value}dB)에서 <strong>${clippingFiles.length}개 파일</strong>의 소리가 찌그러질 수 있습니다.`;
-                clippingWarning.classList.remove('hidden');
-            } else {
-                clippingWarning.classList.add('hidden');
-            }
-        }
-
-        async function handleFilesSelected(files) {
-            hideMessage();
-            if (!files || files.length === 0) return;
-
-            const validFiles = Array.from(files).filter(file => {
-                const name = file.name.toLowerCase();
-                return name.endsWith('.ogg') || name.endsWith('.opus') || name.endsWith('.m4a') ||
-                       name.endsWith('.wav') || name.endsWith('.aac') || name.endsWith('.flac') ||
-                       name.endsWith('.mp3') || file.type.includes('audio');
-            });
-
-            if (validFiles.length === 0) {
-                showMessage("지원되는 오디오 파일이 없습니다 (.ogg, .opus, .m4a, .wav, .aac, .flac 지원).");
-                return;
-            }
-
-            for (const file of validFiles) {
-                const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-                filesData.push({
-                    id: fileId,
-                    file,
-                    sourceUrl: URL.createObjectURL(file),
-                    audioBuffer: null,
-                    originalRms: 0,
-                    maxPeak: 0,
-                    meta: null,
-                    status: 'analyzing',
-                    progress: 0,
-                    mp3Blob: null,
-                    mp3Url: null,
-                    convertedName: ''
-                });
-            }
-
-            renderFileList();
-            updateUIState();
-
-            for (const item of filesData) {
-                if (item.status === 'analyzing' && !item.audioBuffer) {
-                    await analyzeAudioFile(item);
-                    updateClippingStatus();
-                    renderFileList();
-                    updateUIState();
-                }
-            }
-        }
-
-        async function analyzeAudioFile(item) {
-            try {
-                const arrayBuffer = await item.file.arrayBuffer();
-                item.meta = await extractMetadata(item.file, arrayBuffer);
-
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const audioContext = new AudioCtx();
-                if (audioContext.state === 'suspended') {
-                    await audioContext.resume();
-                }
-
-                item.audioBuffer = await new Promise((resolve, reject) => {
-                    audioContext.decodeAudioData(
-                        arrayBuffer.slice(0),
-                        (decoded) => resolve(decoded),
-                        (err) => reject(err || new Error("디코딩 실패"))
-                    );
-                });
-
-                if (audioContext.close) {
-                    audioContext.close().catch(() => {});
-                }
-
-                const stats = calculateAudioStats(item.audioBuffer);
-                item.originalRms = stats.rms;
-                item.maxPeak = stats.peak;
-                item.status = 'ready';
-            } catch (err) {
-                console.error("파일 분석 실패:", item.file.name, err);
-                item.status = 'error';
-            }
-        }
-
-        function renderFileList() {
-            if (filesData.length === 0) {
-                fileListContainer.classList.add('hidden');
-                return;
-            }
-
-            fileListContainer.classList.remove('hidden');
-            fileCountBadge.textContent = `파일 ${filesData.length}개`;
-
-            fileList.innerHTML = filesData.map((item) => {
-                const multiplier = getEffectiveMultiplierForFile(item);
-                let expectedDbText = '분석 중...';
-                if (item.originalRms && item.originalRms > 0) {
-                    const expectedDb = volumeToggle.checked
-                        ? parseFloat(targetDbSlider.value)
-                        : ampToDb(item.originalRms * multiplier);
-                    expectedDbText = `${expectedDb.toFixed(1)} dBFS`;
-                }
-
-                const estPeakAmp = item.maxPeak ? item.maxPeak * multiplier : 0;
-                const estPeakDbVal = item.maxPeak ? ampToDb(estPeakAmp) : -100;
-                const isClipping = volumeToggle.checked && estPeakAmp > 1.0;
-
-                let statusBadge = '';
-                if (item.status === 'analyzing') {
-                    statusBadge = `<span class="text-[10px] font-semibold text-[#d9b48f] bg-[#3d271d]/80 px-1.5 py-0.5 rounded border border-[#634233]"><i class="fa-solid fa-spinner fa-spin mr-1"></i>분석 중</span>`;
-                } else if (item.status === 'ready') {
-                    if (isClipping) {
-                        const excessDb = (estPeakDbVal > 0 ? '+' + estPeakDbVal.toFixed(1) : '+0.0');
-                        statusBadge = `<span class="text-[10px] font-bold text-rose-400 bg-rose-950/60 px-1.5 py-0.5 rounded border border-rose-800/60"><i class="fa-solid fa-triangle-exclamation mr-1"></i>클리핑 (${excessDb} dB)</span>`;
-                    } else {
-                        statusBadge = '';
-                    }
-                } else if (item.status === 'converting') {
-                    statusBadge = `<span class="text-[10px] font-semibold text-[#d9b48f] bg-[#3d271d]/80 px-1.5 py-0.5 rounded border border-[#634233]"><i class="fa-solid fa-gear fa-spin mr-1"></i>${item.progress}%</span>`;
-                } else if (item.status === 'done') {
-                    statusBadge = `<span class="text-[10px] font-semibold text-emerald-400 bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-800/60"><i class="fa-solid fa-check mr-1"></i>완료</span>`;
-                } else if (item.status === 'error') {
-                    statusBadge = `<span class="text-[10px] font-semibold text-rose-400 bg-rose-950/60 px-1.5 py-0.5 rounded border border-rose-800/60">오류</span>`;
-                }
-
-                const meta = item.meta || {};
-                const displayTitle = meta.title || item.file.name;
-                const hasCover = Boolean(meta.coverUrl);
-                const fileUrl = item.mp3Url || item.sourceUrl || '';
-                const multiplierText = item.originalRms && item.originalRms > 0
-                    ? `${multiplier.toFixed(2)}x`
-                    : '';
-
-                return `
-                    <div class="bg-[#1a110e]/90 rounded-xl p-2.5 border ${isClipping && item.status === 'ready' ? 'border-rose-900/80 bg-rose-950/20' : 'border-[#38261e]'} shadow-sm flex flex-col gap-1.5 transition-all">
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-11 h-11 rounded-lg overflow-hidden flex-shrink-0 border border-[#543a2e] bg-[#291c17] flex items-center justify-center mt-0.5">
-                                ${hasCover
-                                    ? `<img src="${meta.coverUrl}" alt="앨범 커버" class="w-full h-full object-cover">`
-                                    : `<i class="fa-solid fa-music text-[#d9b48f] text-sm"></i>`
-                                }
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-start justify-between gap-1.5">
-                                    <p class="text-xs font-bold text-stone-100 leading-snug break-all line-clamp-2 flex-1 min-w-0" title="${escapeHtml(displayTitle)}">${escapeHtml(displayTitle)}</p>
-                                    <button type="button" onclick="removeFile('${item.id}')" ${isProcessing ? 'disabled' : ''} class="text-stone-500 hover:text-rose-400 text-xs p-0.5 transition-colors flex-shrink-0">
-                                        <i class="fa-solid fa-xmark"></i>
-                                    </button>
-                                </div>
-                                <div class="mt-1 flex items-center justify-between gap-1.5 flex-wrap">
-                                    <div class="flex items-center gap-1.5 whitespace-nowrap">
-                                        <span class="font-mono text-[11px] font-bold text-[#f3e8dc] bg-[#291c17] px-1.5 py-0.5 rounded border border-[#543a2e] whitespace-nowrap">${escapeHtml(expectedDbText)}</span>
-                                        ${multiplierText ? `<span class="font-mono text-[11px] font-bold text-[#d9b48f] bg-[#291c17] px-1.5 py-0.5 rounded border border-[#543a2e] whitespace-nowrap">${multiplierText}</span>` : ''}
-                                    </div>
-                                    <div class="flex items-center gap-1.5 flex-shrink-0">
-                                        ${statusBadge}
-                                        ${item.status === 'done' && item.mp3Url ? `
-                                            <a href="${item.mp3Url}" download="${escapeHtml(item.convertedName)}" class="text-xs bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-2 py-0.5 rounded-lg transition-colors flex items-center shadow-sm" title="MP3 다운로드">
-                                                <i class="fa-solid fa-download"></i>
-                                            </a>
-                                        ` : ''}
-                                    </div>
+        <span class="text-[12px] font-bold tracking-wider text-cyan-400/90 normal-case">TeD music v1.7</span>
+        <button id="btnTogglePlaylist" class="text-gray-300 hover:text-white transition-all p-2 rounded-full backdrop-blur-md bg-white/5 border border-white/10 hover:border-cyan-500/50 relative">
+            <i class="fas fa-list-ul text-base"></i>
+            <span id="playlistBadge" class="absolute -top-1 -right-1 bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold hidden shadow-lg shadow-cyan-500/50">0</span>
+        </button>
+    </header>
+
+    <input type="file" id="fileInput" multiple accept="audio/*" class="hidden">
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col items-center justify-evenly px-6 w-full min-h-0 relative z-10 overflow-hidden py-1">
+        
+        <div class="relative w-full flex-1 max-h-[320px] flex items-center justify-center my-auto">
+            <div id="neonRing" class="neon-ring-outer w-full max-w-[190px] aspect-square">
+                <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center p-1 border border-white/10 cursor-pointer shadow-2xl relative" id="discContainer">
+                    <div id="vinylDisc" class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center paused-spin relative overflow-hidden">
+                        <img id="albumCover" src="" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 z-10" alt="Album Cover" style="display: none;">
+                        <div class="w-full h-full rounded-full border border-white/5 flex items-center justify-center">
+                            <div class="w-3/4 h-3/4 rounded-full border border-white/5 flex items-center justify-center">
+                                <div class="w-1/2 h-1/2 rounded-full border border-white/10 bg-cyan-500/10 flex items-center justify-center">
+                                    <div class="w-3.5 h-3.5 rounded-full bg-cyan-400/60 shadow-[0_0_10px_#22d3ee]"></div>
                                 </div>
                             </div>
                         </div>
-
-                        ${fileUrl ? `
-                            <div class="mt-0.5 pt-1.5 border-t border-[#38261e]/80 flex items-center gap-1.5">
-                                <span class="text-[9px] font-bold text-stone-400 flex items-center gap-1 flex-shrink-0"><i class="fa-solid fa-volume-low"></i> ${item.status === 'done' ? '변환본' : '원본'}:</span>
-                                <audio controls src="${fileUrl}" class="w-full h-6 rounded focus:outline-none" style="accent-color: #d9b48f;"></audio>
-                            </div>
-                        ` : ''}
-
-                        ${item.status === 'ready' || item.status === 'done' ? `
-                            <div class="mt-1 pt-1.5 border-t border-[#38261e]/60 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
-                                <input type="text" value="${escapeHtml(meta.title || '')}" placeholder="노래 제목" ${isProcessing ? 'disabled' : ''} onchange="updateItemMeta('${item.id}', 'title', this.value)" class="bg-[#120a08] border border-[#38261e] rounded px-1.5 py-1 text-stone-200 focus:border-[#d9b48f] outline-none">
-                                <input type="text" value="${escapeHtml(meta.artist || '')}" placeholder="아티스트" ${isProcessing ? 'disabled' : ''} onchange="updateItemMeta('${item.id}', 'artist', this.value)" class="bg-[#120a08] border border-[#38261e] rounded px-1.5 py-1 text-stone-200 focus:border-[#d9b48f] outline-none">
-                                <input type="text" value="${escapeHtml(meta.album || '')}" placeholder="앨범명" ${isProcessing ? 'disabled' : ''} onchange="updateItemMeta('${item.id}', 'album', this.value)" class="bg-[#120a08] border border-[#38261e] rounded px-1.5 py-1 text-stone-200 focus:border-[#d9b48f] outline-none">
-                                <input type="text" value="${escapeHtml(meta.year || '')}" placeholder="연도" ${isProcessing ? 'disabled' : ''} onchange="updateItemMeta('${item.id}', 'year', this.value)" class="bg-[#120a08] border border-[#38261e] rounded px-1.5 py-1 text-stone-200 focus:border-[#d9b48f] outline-none">
-                            </div>
-                        ` : ''}
-
-                        ${item.status === 'converting' ? `
-                            <div class="w-full bg-[#120a08] rounded-full h-1 overflow-hidden border border-[#38261e]">
-                                <div class="bg-[#d9b48f] h-full transition-all duration-150" style="width: ${item.progress}%"></div>
-                            </div>
-                        ` : ''}
                     </div>
-                `;
-            }).join('');
-        }
+                </div>
+            </div>
 
-        function updateItemMeta(id, field, value) {
-            if (isProcessing) return;
-            const item = filesData.find(f => f.id === id);
-            if (!item) return;
-            if (!item.meta) item.meta = { title: '', artist: '', album: '', year: '', genre: '', picture: null, coverUrl: null };
-            item.meta[field] = value;
+            <div id="inlineLyricsView" class="absolute inset-0 w-full h-full bg-slate-950/40 backdrop-blur-xs rounded-3xl z-30 flex flex-col hidden opacity-0 transition-opacity duration-300 overflow-hidden shadow-2xl border border-white/20 cursor-pointer">
+                <div id="lyricsScroll" class="w-full h-full overflow-y-auto no-scrollbar relative px-4 mask-image-y pointer-events-auto">
+                    <div id="lyricsContent" class="text-center text-gray-200 text-sm sm:text-base py-[110px] relative font-medium">
+                        가사 정보를 불러오는 중입니다...
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            if (item.status === 'done' && item.audioBuffer) {
-                (async () => {
-                    const kbps = parseInt(bitrateSelect.value, 10);
-                    const mult = getEffectiveMultiplierForFile(item);
-                    const updatedBlob = await encodeBufferToMp3WithTags(item.audioBuffer, kbps, mult, item.meta);
-                    if (item.mp3Url) URL.revokeObjectURL(item.mp3Url);
-                    item.mp3Blob = updatedBlob;
-                    item.mp3Url = URL.createObjectURL(updatedBlob);
-                    const baseName = (item.meta.title || item.file.name.replace(/\.[^/.]+$/, '')).replace(/[\\/:*?"<>|]/g, '_').trim();
-                    const cleanTitle = baseName.replace(/_(?:target)?-?\d+(?:\.\d+)?dB$/i, '');
-                    item.convertedName = cleanTitle + (volumeToggle.checked ? `_${targetDbSlider.value}dB` : '') + '.mp3';
-                    renderFileList();
-                })();
-            }
-        }
+        <div class="text-center w-full flex-shrink-0 my-1">
+            <h2 id="songTitle" class="text-base sm:text-lg font-bold truncate mb-0.5 text-white tracking-wide">음악을 선택해주세요</h2>
+            <p id="songArtist" class="text-gray-400 text-[11px] sm:text-xs font-medium">기기의 폴더에서 노래를 불러오세요</p>
+        </div>
 
-        function removeFile(id) {
-            if (isProcessing) return;
-            const item = filesData.find(f => f.id === id);
-            if (item) {
-                if (item.mp3Url) URL.revokeObjectURL(item.mp3Url);
-                if (item.sourceUrl) URL.revokeObjectURL(item.sourceUrl);
-                if (item.meta && item.meta.coverUrl) URL.revokeObjectURL(item.meta.coverUrl);
-            }
-            filesData = filesData.filter(f => f.id !== id);
-            updateClippingStatus();
-            renderFileList();
-            updateUIState();
-        }
+        <div class="w-full flex-shrink-0 px-2 my-1">
+            <input type="range" id="progressBar" min="0" value="0" step="0.1" class="w-full" disabled>
+            <div class="flex justify-between text-[10px] text-gray-400 mt-1 font-mono">
+                <span id="currentTime">00:00</span>
+                <span id="totalTime">00:00</span>
+            </div>
+        </div>
+    </main>
 
-        clearAllBtn.addEventListener('click', () => {
-            if (isProcessing) return;
-            filesData.forEach(item => {
-                if (item.mp3Url) URL.revokeObjectURL(item.mp3Url);
-                if (item.sourceUrl) URL.revokeObjectURL(item.sourceUrl);
-                if (item.meta && item.meta.coverUrl) URL.revokeObjectURL(item.meta.coverUrl);
+    <!-- Controls Area -->
+    <div id="playerControls" class="flex justify-between items-center w-full px-6 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2 z-50 flex-shrink-0 bg-[#070913]">
+        <button id="btnShuffle" class="text-gray-500 transition-colors p-2 focus:outline-none" title="셔플 모드">
+            <i class="fas fa-random text-sm"></i>
+        </button>
+        <button id="btnPrev" class="text-gray-300 hover:text-cyan-400 transition-colors p-2 focus:outline-none" title="이전 곡">
+            <i class="fas fa-step-backward text-lg"></i>
+        </button>
+        <button id="btnPlayPause" class="bg-gradient-to-r from-cyan-500 via-fuchsia-500 to-pink-500 hover:opacity-90 text-white rounded-full w-12 h-12 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.5)] focus:outline-none transition-transform transform active:scale-95" title="재생 / 일시정지">
+            <i id="playPauseIcon" class="fas fa-play text-base ml-0.5"></i>
+        </button>
+        <button id="btnNext" class="text-gray-300 hover:text-cyan-400 transition-colors p-2 focus:outline-none" title="다음 곡">
+            <i class="fas fa-step-forward text-lg"></i>
+        </button>
+        <button id="btnRepeat" class="text-gray-500 transition-colors p-2 focus:outline-none relative" title="반복 설정">
+            <i class="fas fa-redo text-sm"></i>
+            <span id="repeatOneBadge" class="absolute top-1 right-0 text-[7px] bg-cyan-400 text-slate-950 font-bold rounded-full w-3 h-3 flex items-center justify-center hidden">1</span>
+        </button>
+    </div>
+
+    <!-- Playlist Overlay -->
+    <div id="playlistView" class="absolute inset-x-0 top-0 bottom-[80px] bg-slate-950/95 backdrop-blur-xl border-b border-white/10 rounded-b-3xl shadow-2xl z-40 transition-transform duration-300 ease-in-out playlist-closed flex flex-col pt-[calc(0.5rem+env(safe-area-inset-top))]">
+        <!-- Playlist Header -->
+        <div class="flex justify-between items-center px-4 py-3 border-b border-white/10 shrink-0 gap-2">
+            <h3 class="text-xs sm:text-sm font-bold text-white whitespace-nowrap flex items-center shrink-0">
+                목록 <span id="playlistCount" class="text-cyan-400 ml-1">0</span>
+            </h3>
+            
+            <div class="flex items-center gap-1.5 overflow-hidden justify-end flex-1">
+                <!-- Header Shuffle Button -->
+                <button id="btnHeaderShuffle" class="text-cyan-400 hover:text-cyan-300 text-xs p-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 hover:border-cyan-400 transition-all shrink-0 flex items-center justify-center w-7 h-7" title="목록 무작위 섞기">
+                    <i class="fas fa-random text-[11px]"></i>
+                </button>
+
+                <!-- Sleek Sort Select -->
+                <div class="relative max-w-[140px] sm:max-w-[160px] flex-1">
+                    <select id="sortOptionSelect" class="w-full bg-slate-900/90 text-cyan-300 text-[11px] pl-2.5 pr-5 py-1 rounded-full border border-cyan-500/30 focus:outline-none focus:border-cyan-400 appearance-none truncate cursor-pointer shadow-sm">
+                        <option value="name-asc">곡 제목순</option>
+                        <option value="artist-asc">아티스트순</option>
+                        <option value="album-asc">앨범명순</option>
+                        <option value="modified-desc">수정 날짜 (최신순)</option>
+                        <option value="modified-asc">수정 날짜 (오래된순)</option>
+                    </select>
+                    <i class="fas fa-chevron-down text-[8px] text-cyan-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+
+                <!-- Action Buttons -->
+                <button id="btnClearPlaylistBtn" class="text-rose-400 hover:text-rose-300 text-[11px] font-medium px-2 py-1 rounded-lg hover:bg-rose-500/10 transition-colors whitespace-nowrap shrink-0">
+                    비우기
+                </button>
+                <button id="btnClosePlaylist" class="text-gray-400 hover:text-white focus:outline-none p-1 rounded-full hover:bg-white/5 transition-colors shrink-0">
+                    <i class="fas fa-chevron-up text-xs"></i>
+                </button>
+            </div>
+        </div>
+        
+        <ul id="playlistContainer" class="flex-1 overflow-y-auto p-3 no-scrollbar">
+            <li id="loadingIndicator" class="p-4 text-center text-gray-400 mt-10">
+                <i class="fas fa-spinner fa-spin text-xl mb-2 text-cyan-400"></i>
+                <p class="text-xs">데이터를 불러오는 중입니다...</p>
+            </li>
+        </ul>
+    </div>
+
+    <div id="playlistBackdrop" class="absolute inset-0 bg-black/60 z-30 hidden transition-opacity opacity-0 backdrop-blur-sm pointer-events-none"></div>
+
+    <!-- Install Modal -->
+    <div id="installModal" class="absolute inset-0 bg-black/80 z-50 hidden items-center justify-center backdrop-blur-sm opacity-0 transition-opacity">
+        <div class="bg-slate-900 p-5 rounded-2xl w-[88%] max-w-xs text-center shadow-2xl border border-white/10 transform scale-95 transition-transform" id="installModalBox">
+            <div class="w-12 h-12 mx-auto mb-2.5 rounded-2xl overflow-hidden shadow-lg border border-cyan-500/30 flex items-center justify-center bg-slate-950">
+                <i class="fas fa-compact-disc text-xl text-cyan-400 animate-spin-slow"></i>
+            </div>
+            <h4 class="text-sm font-bold mb-1 text-white">홈 화면에 전체화면 앱 설치</h4>
+            <p class="text-[10px] text-gray-400 mb-3">주소창과 하단 메뉴 없는 완벽한 전체화면 앱으로 실행됩니다.</p>
+            
+            <button id="btnTriggerInstall" class="w-full py-2 mb-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/30 hidden">
+                <i class="fas fa-download"></i> 지금 바로 설치하기
+            </button>
+
+            <div class="text-left bg-slate-950/70 p-2.5 rounded-xl text-[10px] text-gray-300 space-y-1.5 border border-white/5 mb-3">
+                <div>
+                    <p class="font-semibold text-cyan-400"><i class="fab fa-android mr-1"></i> 삼성 브라우저:</p>
+                    <p class="text-gray-300">하단 메뉴 <i class="fas fa-bars text-cyan-400"></i> 클릭 후 <strong class="text-white">'현재 페이지 추가'</strong> &rarr; <strong class="text-white">'홈 화면'</strong> 선택</p>
+                </div>
+                <div class="border-t border-white/10 pt-1">
+                    <p class="font-semibold text-cyan-400"><i class="fab fa-apple mr-1"></i> iOS (Safari):</p>
+                    <p class="text-gray-300">하단 <i class="fas fa-share-from-square text-cyan-400"></i> 공유 버튼 누른 후 <strong class="text-white">'홈 화면에 추가'</strong></p>
+                </div>
+                <div class="border-t border-white/10 pt-1">
+                    <p class="font-semibold text-cyan-400"><i class="fab fa-chrome mr-1"></i> Chrome:</p>
+                    <p class="text-gray-300">상단 메뉴 <i class="fas fa-ellipsis-vertical text-cyan-400"></i> 누른 후 <strong class="text-white">'앱 설치'</strong> 선택</p>
+                </div>
+            </div>
+
+            <button id="btnCloseInstall" class="w-full py-2 rounded-xl bg-slate-800 text-gray-300 text-xs font-medium hover:bg-slate-700">닫기</button>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirmModal" class="absolute inset-0 bg-black/80 z-50 hidden items-center justify-center backdrop-blur-sm opacity-0 transition-opacity">
+        <div class="bg-slate-900 p-5 rounded-2xl w-[82%] max-w-xs text-center shadow-2xl border border-white/10 transform scale-95 transition-transform" id="confirmModalBox">
+            <div class="text-rose-400 mb-2.5 text-2xl">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h4 class="text-sm font-bold mb-1 text-white">플레이리스트 비우기</h4>
+            <p class="text-gray-400 text-[11px] mb-4">목록의 모든 곡이 삭제됩니다.<br>계속하시겠습니까?</p>
+            <div class="flex gap-2 justify-center text-xs">
+                <button id="btnCancelClear" class="px-3 py-2 rounded-xl bg-slate-800 text-white font-medium hover:bg-slate-700 flex-1">취소</button>
+                <button id="btnConfirmClear" class="px-3 py-2 rounded-xl bg-rose-500 text-white font-medium hover:bg-rose-600 flex-1">비우기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastMsg" class="absolute top-14 left-1/2 transform -translate-x-1/2 bg-slate-800/90 backdrop-blur-md text-cyan-300 px-3.5 py-1.5 rounded-full shadow-xl z-50 transition-opacity opacity-0 pointer-events-none text-[11px] border border-cyan-500/30 text-center max-w-[85vw]">
+        알림 메시지
+    </div>
+
+    <script>
+        const state = {
+            playlist: [],
+            currentIndex: -1,
+            currentTrackId: null,
+            audio: new Audio(),
+            isPlaying: false,
+            isShuffle: false,
+            repeatMode: 0,
+            isDragging: false,
+            parsedLyrics: [],
+            pendingSeekTime: 0,
+            sortBy: 'name-asc',
+            wasInterrupted: false,
+            currentObjectUrl: null,
+            lastLyricIndex: -1
+        };
+
+        const DOM = {
+            fileInput: document.getElementById('fileInput'),
+            btnLoadMusic: document.getElementById('btnLoadMusic'),
+            btnInstallApp: document.getElementById('btnInstallApp'),
+            btnTogglePlaylist: document.getElementById('btnTogglePlaylist'),
+            btnClosePlaylist: document.getElementById('btnClosePlaylist'),
+            btnClearPlaylistBtn: document.getElementById('btnClearPlaylistBtn'),
+            btnHeaderShuffle: document.getElementById('btnHeaderShuffle'),
+            sortOptionSelect: document.getElementById('sortOptionSelect'),
+            playlistView: document.getElementById('playlistView'),
+            playlistBackdrop: document.getElementById('playlistBackdrop'),
+            playlistContainer: document.getElementById('playlistContainer'),
+            playlistCount: document.getElementById('playlistCount'),
+            playlistBadge: document.getElementById('playlistBadge'),
+            loadingIndicator: document.getElementById('loadingIndicator'),
+            
+            songTitle: document.getElementById('songTitle'),
+            songArtist: document.getElementById('songArtist'),
+            currentTime: document.getElementById('currentTime'),
+            totalTime: document.getElementById('totalTime'),
+            progressBar: document.getElementById('progressBar'),
+            
+            btnPlayPause: document.getElementById('btnPlayPause'),
+            playPauseIcon: document.getElementById('playPauseIcon'),
+            btnPrev: document.getElementById('btnPrev'),
+            btnNext: document.getElementById('btnNext'),
+            btnShuffle: document.getElementById('btnShuffle'),
+            btnRepeat: document.getElementById('btnRepeat'),
+            repeatOneBadge: document.getElementById('repeatOneBadge'),
+            
+            neonRing: document.getElementById('neonRing'),
+            discContainer: document.getElementById('discContainer'),
+            vinylDisc: document.getElementById('vinylDisc'),
+            albumCover: document.getElementById('albumCover'),
+            
+            inlineLyricsView: document.getElementById('inlineLyricsView'),
+            lyricsScroll: document.getElementById('lyricsScroll'),
+            lyricsContent: document.getElementById('lyricsContent'),
+            
+            confirmModal: document.getElementById('confirmModal'),
+            confirmModalBox: document.getElementById('confirmModalBox'),
+            btnCancelClear: document.getElementById('btnCancelClear'),
+            btnConfirmClear: document.getElementById('btnConfirmClear'),
+            
+            installModal: document.getElementById('installModal'),
+            installModalBox: document.getElementById('installModalBox'),
+            btnTriggerInstall: document.getElementById('btnTriggerInstall'),
+            btnCloseInstall: document.getElementById('btnCloseInstall'),
+            
+            toastMsg: document.getElementById('toastMsg')
+        };
+
+        let deferredPrompt = null;
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW Registered:', reg))
+                    .catch(err => console.warn('SW Registration failed:', err));
             });
-            filesData = [];
-            updateClippingStatus();
-            renderFileList();
-            updateUIState();
-            hideMessage();
-        });
-
-        function updateUIState() {
-            const hasFiles = filesData.length > 0;
-            const allReadyOrDone = filesData.length > 0 && filesData.every(f => f.status === 'ready' || f.status === 'done');
-            const hasDone = filesData.some(f => f.status === 'done');
-
-            if (!hasFiles) {
-                convertBtn.disabled = true;
-                convertBtnText.textContent = '파일을 추가해 주세요';
-                downloadGroup.classList.add('hidden');
-                return;
-            }
-
-            if (hasDone) {
-                downloadGroup.classList.remove('hidden');
-            } else {
-                downloadGroup.classList.add('hidden');
-            }
-
-            if (allReadyOrDone && !isProcessing) {
-                convertBtn.disabled = false;
-                convertBtnText.textContent = `총 ${filesData.length}개 파일 MP3 변환 시작`;
-            } else if (isProcessing) {
-                convertBtn.disabled = true;
-                convertBtnText.textContent = '일괄 변환 진행 중...';
-            } else {
-                convertBtn.disabled = true;
-                convertBtnText.textContent = '파일 분석 대기 중...';
-            }
         }
 
-        dropZone.addEventListener('click', () => fileInput.click());
-        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-active'); });
-        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-active'));
-        dropZone.addEventListener('drop', (e) => {
+        window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
-            dropZone.classList.remove('drag-active');
-            if (e.dataTransfer.files.length > 0) handleFilesSelected(e.dataTransfer.files);
-        });
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) handleFilesSelected(e.target.files);
+            deferredPrompt = e;
+            DOM.btnTriggerInstall.classList.remove('hidden');
         });
 
-        async function encodeBufferToMp3WithTags(audioBuffer, kbps, multiplier, meta, onProgress) {
-            const channels = audioBuffer.numberOfChannels;
-            const sampleRate = audioBuffer.sampleRate;
-            const mp3encoder = new lamejs.Mp3Encoder(channels, sampleRate, kbps);
-
-            const leftData = audioBuffer.getChannelData(0);
-            const rightData = channels > 1 ? audioBuffer.getChannelData(1) : leftData;
-
-            const sampleBlockSize = 1152;
-            const mp3Data = [];
-
-            const floatToInt16WithVolume = (f32Array, offset, length, mult) => {
-                const i16Array = new Int16Array(length);
-                for (let i = 0; i < length; i++) {
-                    let s = f32Array[offset + i] * mult;
-                    s = Math.max(-1, Math.min(1, s));
-                    i16Array[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
-                }
-                return i16Array;
-            };
-
-            const totalSamples = leftData.length;
-            for (let i = 0; i < totalSamples; i += sampleBlockSize) {
-                const chunkLength = Math.min(sampleBlockSize, totalSamples - i);
-                const leftChunk = floatToInt16WithVolume(leftData, i, chunkLength, multiplier);
-                const rightChunk = floatToInt16WithVolume(rightData, i, chunkLength, multiplier);
-
-                const mp3buf = mp3encoder.encodeBuffer(leftChunk, rightChunk);
-                if (mp3buf.length > 0) mp3Data.push(mp3buf);
-
-                if (i % (sampleBlockSize * 150) === 0 || i + sampleBlockSize >= totalSamples) {
-                    if (onProgress) {
-                        onProgress(Math.round((i / totalSamples) * 100));
-                    }
-                    await new Promise(resolve => setTimeout(resolve, 0));
-                }
-            }
-
-            const mp3bufFinal = mp3encoder.flush();
-            if (mp3bufFinal.length > 0) mp3Data.push(mp3bufFinal);
-
-            const totalLength = mp3Data.reduce((acc, val) => acc + val.length, 0);
-            const mp3Buffer = new Uint8Array(totalLength);
-            let offset = 0;
-            for (let i = 0; i < mp3Data.length; i++) {
-                mp3Buffer.set(new Uint8Array(mp3Data[i].buffer, mp3Data[i].byteOffset, mp3Data[i].byteLength), offset);
-                offset += mp3Data[i].byteLength;
-            }
-
-            return embedId3Tags(mp3Buffer, meta);
+        function showInstallModal() {
+            DOM.installModal.classList.remove('hidden');
+            DOM.installModal.classList.add('flex');
+            setTimeout(() => {
+                DOM.installModal.classList.remove('opacity-0');
+                DOM.installModalBox.classList.remove('scale-95');
+                DOM.installModalBox.classList.add('scale-100');
+            }, 10);
         }
 
-        convertBtn.addEventListener('click', async () => {
-            if (filesData.length === 0 || isProcessing) return;
+        function hideInstallModal() {
+            DOM.installModal.classList.add('opacity-0');
+            DOM.installModalBox.classList.remove('scale-100');
+            DOM.installModalBox.classList.add('scale-95');
+            setTimeout(() => {
+                DOM.installModal.classList.add('hidden');
+                DOM.installModal.classList.remove('flex');
+            }, 300);
+        }
 
-            isProcessing = true;
-            updateUIState();
-            hideMessage();
+        DOM.btnInstallApp.addEventListener('click', showInstallModal);
+        DOM.btnCloseInstall.addEventListener('click', hideInstallModal);
 
-            volumeToggle.disabled = true;
-            targetDbSlider.disabled = true;
-            bitrateSelect.disabled = true;
+        DOM.btnTriggerInstall.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('앱 설치를 시작합니다');
+                }
+                deferredPrompt = null;
+                DOM.btnTriggerInstall.classList.add('hidden');
+                hideInstallModal();
+            }
+        });
 
-            progressContainer.classList.remove('hidden');
-            progressBar.style.width = '0%';
-            progressText.textContent = '0%';
+        let touchStartX = 0;
+        let touchStartY = 0;
 
-            const kbps = parseInt(bitrateSelect.value, 10);
-            let completedCount = 0;
-            const totalFiles = filesData.length;
+        document.body.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+        }, { passive: true });
 
-            for (let idx = 0; idx < totalFiles; idx++) {
-                const item = filesData[idx];
-                if (!item.audioBuffer) continue;
+        document.body.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const diffX = touchEndX - touchStartX;
+            const diffY = touchEndY - touchStartY;
 
-                item.status = 'converting';
-                item.progress = 0;
-                renderFileList();
+            const edgeThreshold = 30;
+            const windowWidth = window.innerWidth;
+            const isEdgeSwipe = touchStartX < edgeThreshold || touchStartX > (windowWidth - edgeThreshold);
 
-                progressStatus.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-amber-500 mr-1.5"></i>변환 및 태그 기록 중 (${idx + 1}/${totalFiles}): ${escapeHtml(item.file.name)}`;
+            if (!isEdgeSwipe && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                const isPlaylistOpen = DOM.playlistView.classList.contains('playlist-open');
+                if (diffX < 0 && !isPlaylistOpen) {
+                    togglePlaylist(true);
+                } else if (diffX > 0 && isPlaylistOpen) {
+                    togglePlaylist(false);
+                }
+            }
+        }, { passive: true });
 
+        let isPlaylistHistoryPushed = false;
+
+        window.addEventListener('popstate', () => {
+            if (DOM.playlistView.classList.contains('playlist-open')) {
+                togglePlaylist(false, false);
+            }
+        });
+
+        function initMediaSession() {
+            if (!('mediaSession' in navigator)) return;
+
+            const actionHandlers = [
+                ['play', () => { playTrack(); showToast("재생"); }],
+                ['pause', () => { pauseTrack(false); showToast("일시정지"); }],
+                ['previoustrack', () => { prevTrack(); }],
+                ['nexttrack', () => { nextTrack(); }],
+                ['seekbackward', (details) => {
+                    const skipTime = details.seekOffset || 10;
+                    state.audio.currentTime = Math.max(state.audio.currentTime - skipTime, 0);
+                }],
+                ['seekforward', (details) => {
+                    const skipTime = details.seekOffset || 10;
+                    state.audio.currentTime = Math.min(state.audio.currentTime + skipTime, state.audio.duration || 0);
+                }],
+                ['seekto', (details) => {
+                    if (details.seekTime !== undefined && !isNaN(details.seekTime)) {
+                        state.audio.currentTime = details.seekTime;
+                    }
+                }]
+            ];
+
+            for (const [action, handler] of actionHandlers) {
                 try {
-                    const itemMultiplier = getEffectiveMultiplierForFile(item);
-
-                    const rawTitle = (item.meta && item.meta.title)
-                        ? String(item.meta.title).trim()
-                        : item.file.name.replace(/\.[^/.]+$/, '').trim();
-                    const cleanTitle = rawTitle.replace(/_(?:target)?-?\d+(?:\.\d+)?dB$/i, '');
-                    const suffix = volumeToggle.checked ? `_${targetDbSlider.value}dB` : '';
-                    const finalTitleWithTarget = cleanTitle + suffix;
-
-                    if (item.meta) {
-                        item.meta.title = finalTitleWithTarget;
-                    }
-
-                    const finalBlob = await encodeBufferToMp3WithTags(
-                        item.audioBuffer,
-                        kbps,
-                        itemMultiplier,
-                        item.meta,
-                        (itemPercent) => {
-                            item.progress = itemPercent;
-                            const overallPercent = Math.round(((idx + (itemPercent / 100)) / totalFiles) * 100);
-                            progressBar.style.width = `${overallPercent}%`;
-                            progressText.textContent = `${overallPercent}%`;
-                            renderFileList();
-                        }
-                    );
-
-                    if (item.mp3Url) URL.revokeObjectURL(item.mp3Url);
-                    item.mp3Blob = finalBlob;
-                    item.mp3Url = URL.createObjectURL(finalBlob);
-
-                    const safeFileName = finalTitleWithTarget.replace(/[\\/:*?"<>|]/g, '_').trim() || item.file.name.replace(/\.[^/.]+$/, '');
-                    item.convertedName = `${safeFileName}.mp3`;
-
-                    item.status = 'done';
-                    item.progress = 100;
-                    completedCount++;
+                    navigator.mediaSession.setActionHandler(action, handler);
                 } catch (err) {
-                    console.error("변환 실패:", item.file.name, err);
-                    item.status = 'error';
+                    console.warn(`MediaSession action ${action} not supported:`, err);
                 }
-
-                renderFileList();
             }
-
-            isProcessing = false;
-            volumeToggle.disabled = false;
-            targetDbSlider.disabled = false;
-            bitrateSelect.disabled = false;
-
-            progressBar.style.width = '100%';
-            progressText.textContent = '100%';
-            progressStatus.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>모든 파일 변환 및 태그 저장 완료!`;
-
-            updateUIState();
-            const targetInfo = volumeToggle.checked ? ` (목표 음량 ${targetDbSlider.value} dBFS 적용)` : '';
-            showMessage(`<i class="fa-solid fa-circle-check mr-1.5"></i>총 ${completedCount}개 파일 MP3 변환 및 ID3 메타데이터 저장 성공!${targetInfo}`, "success");
-        });
-
-        downloadZipBtn.addEventListener('click', async () => {
-            const doneFiles = filesData.filter(f => f.status === 'done' && f.mp3Blob);
-            if (doneFiles.length === 0) return;
-
-            if (!window.JSZip) {
-                showMessage("ZIP 라이브러리를 불러오지 못했습니다. 개별 다운로드를 이용해주세요.");
-                return;
-            }
-
-            const zip = new JSZip();
-            doneFiles.forEach(f => {
-                zip.file(f.convertedName, f.mp3Blob);
-            });
-
-            const zipBlob = await zip.generateAsync({ type: "blob" });
-            const zipUrl = URL.createObjectURL(zipBlob);
-
-            const a = document.createElement('a');
-            a.href = zipUrl;
-            a.download = `MP3_Converted_Tagged_${Date.now().toString().slice(-4)}.zip`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(zipUrl), 2000);
-        });
-
-        downloadAllBtn.addEventListener('click', () => {
-            const doneFiles = filesData.filter(f => f.status === 'done' && f.mp3Url);
-            doneFiles.forEach((f, idx) => {
-                setTimeout(() => {
-                    const a = document.createElement('a');
-                    a.href = f.mp3Url;
-                    a.download = f.convertedName;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                }, idx * 250);
-            });
-        });
-
-        function createSamplePngBytes() {
-            const base64Png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
-            const bin = atob(base64Png);
-            const arr = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-            return arr;
         }
 
-        async function runOpusTagTest() {
-            const logs = [];
-            try {
-                testLogPanel.classList.remove('hidden');
-                testLogOutput.textContent = '진단 및 테스트 실행 중...';
+        function updateMediaSession() {
+            if (!('mediaSession' in navigator)) return;
 
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const audioCtx = new AudioCtx();
-                const sampleRate = 48000;
-                const durationSec = 0.25;
-                const testBuffer = audioCtx.createBuffer(2, Math.floor(sampleRate * durationSec), sampleRate);
-                for (let ch = 0; ch < 2; ch++) {
-                    const data = testBuffer.getChannelData(ch);
-                    for (let i = 0; i < data.length; i++) {
-                        data[i] = Math.sin(2 * Math.PI * 440 * (i / sampleRate)) * 0.25;
+            const currentTrack = state.currentIndex >= 0 ? state.playlist[state.currentIndex] : null;
+            const title = currentTrack ? formatFileName(currentTrack.name) : 'TeD music';
+            const artist = (currentTrack && DOM.songArtist.textContent && DOM.songArtist.textContent !== '기기의 폴더에서 노래를 불러오세요') 
+                ? DOM.songArtist.textContent 
+                : 'TeD music';
+
+            let artworkUrl = DOM.albumCover.src;
+            if (!artworkUrl || DOM.albumCover.style.display === 'none') {
+                artworkUrl = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%23070913'/><path d='M192 144 L368 256 L192 368 Z' fill='%2322d3ee'/></svg>";
+            }
+
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title,
+                    artist: artist,
+                    album: 'TeD music Playlist',
+                    artwork: [
+                        { src: artworkUrl, sizes: '96x96', type: 'image/png' },
+                        { src: artworkUrl, sizes: '128x128', type: 'image/png' },
+                        { src: artworkUrl, sizes: '192x192', type: 'image/png' },
+                        { src: artworkUrl, sizes: '256x256', type: 'image/png' },
+                        { src: artworkUrl, sizes: '384x384', type: 'image/png' },
+                        { src: artworkUrl, sizes: '512x512', type: 'image/png' }
+                    ]
+                });
+            } catch (e) {
+                console.warn('Metadata error:', e);
+            }
+
+            navigator.mediaSession.playbackState = state.isPlaying ? 'playing' : 'paused';
+            updateMediaSessionPositionState();
+        }
+
+        function updateMediaSessionPositionState() {
+            if ('mediaSession' in navigator && 'setPositionState' in navigator.mediaSession) {
+                if (state.audio.duration && !isNaN(state.audio.duration) && state.audio.duration > 0) {
+                    try {
+                        navigator.mediaSession.setPositionState({
+                            duration: state.audio.duration,
+                            playbackRate: state.audio.playbackRate || 1,
+                            position: Math.min(Math.max(state.audio.currentTime || 0, 0), state.audio.duration)
+                        });
+                    } catch (e) {
+                        console.warn('setPositionState error:', e);
                     }
                 }
-                if (audioCtx.close) await audioCtx.close().catch(() => {});
+            }
+        }
 
-                const samplePng = createSamplePngBytes();
-                const sampleMeta = {
-                    title: "So Easy (Opus 테스트 트랙)",
-                    artist: "Test Artist",
-                    album: "Opus Tag Verification Album",
-                    year: "2026",
-                    genre: "Pop",
-                    picture: {
-                        data: Array.from(samplePng),
-                        format: "image/png"
+        const DB_NAME = 'TeDMusicPlayerDB';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'playlist_tracks';
+        let dbInstance = null;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                if (dbInstance) return resolve(dbInstance);
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
                     }
                 };
-
-                const mp3Blob = await encodeBufferToMp3WithTags(testBuffer, 192, 1.0, sampleMeta);
-                const mp3ArrBuf = await mp3Blob.arrayBuffer();
-                const mp3Bytes = new Uint8Array(mp3ArrBuf);
-                const id3Header = String.fromCharCode(mp3Bytes[0], mp3Bytes[1], mp3Bytes[2]);
-
-                const readBack = await new Promise((resolve) => {
-                    if (!window.jsmediatags) return resolve(null);
-                    const fileObj = new File([mp3Blob], "test_output.mp3", { type: "audio/mpeg" });
-                    window.jsmediatags.read(fileObj, {
-                        onSuccess: (tag) => resolve(tag.tags),
-                        onError: () => resolve(null)
-                    });
-                });
-
-                logs.push(`ID3 헤더: ${id3Header} | MP3 크기: ${mp3Blob.size}B`);
-                if (readBack) {
-                    const picLen = readBack.picture && readBack.picture.data ? readBack.picture.data.length : 0;
-                    logs.push(`역추출 제목(TIT2): ${readBack.title || '(없음)'}`);
-                    logs.push(`역추출 아티스트(TPE1): ${readBack.artist || '(없음)'}`);
-                    logs.push(`역추출 앨범(TALB): ${readBack.album || '(없음)'}`);
-                    logs.push(`역추출 연도(TYER): ${readBack.year || '(없음)'}`);
-                    logs.push(`역추출 커버(APIC): ${picLen > 0 ? `${picLen}B 보존됨` : '(없음)'}`);
-                }
-
-                const realItems = filesData.filter(f => !String(f.id).startsWith('opus_test_'));
-                if (realItems.length > 0) {
-                    realItems.forEach((f, idx) => {
-                        const rawKeys = f.meta?.sourceSummary?.opusRawKeys || [];
-                        logs.push(`[목록 ${idx + 1}] ${f.file.name} -> 내부태그 ${rawKeys.length}개 (${rawKeys.join(', ') || '내부 메타데이터 없음'})`);
-                    });
-                } else {
-                    logs.push(`[안내] 변환 목록에 직접 추가한 파일이 없습니다. 실제 .opus 파일을 추가하면 내부태그 보유 여부도 여기 표시됩니다.`);
-                }
-
-                const coverBlob = new Blob([samplePng], { type: 'image/png' });
-                const coverUrl = URL.createObjectURL(coverBlob);
-                const mp3Url = URL.createObjectURL(mp3Blob);
-                const testId = 'opus_test_' + Date.now();
-
-                filesData = filesData.filter(f => !String(f.id).startsWith('opus_test_'));
-                filesData.unshift({
-                    id: testId,
-                    file: new File([mp3ArrBuf], "So_Easy_sample.opus", { type: "audio/opus" }),
-                    sourceUrl: mp3Url,
-                    audioBuffer: testBuffer,
-                    originalRms: 0.25 * Math.SQRT1_2,
-                    maxPeak: 0.25,
-                    meta: {
-                        ...sampleMeta,
-                        coverUrl,
-                        sourceSummary: { opusTagsFound: false, opusRawKeys: ['TEST_MODE'] }
-                    },
-                    status: 'done',
-                    progress: 100,
-                    mp3Blob,
-                    mp3Url,
-                    convertedName: "So Easy (Opus 테스트 트랙).mp3"
-                });
-
-                renderFileList();
-                updateUIState();
-            } catch (err) {
-                logs.push(`[오류] ${err.message || err}`);
-            }
-            testLogOutput.textContent = logs.join('\n');
+                request.onsuccess = (e) => {
+                    dbInstance = e.target.result;
+                    resolve(dbInstance);
+                };
+                request.onerror = (e) => reject(e.target.error);
+            });
         }
 
-        runOpusTestBtn.addEventListener('click', runOpusTagTest);
-        closeTestLogBtn.addEventListener('click', () => testLogPanel.classList.add('hidden'));
+        async function saveTracksToDB(trackObjects) {
+            const db = await initDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            trackObjects.forEach((track, idx) => {
+                track.order = idx;
+                store.put(track);
+            });
+            return new Promise((resolve, reject) => {
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function updateTrackInDB(trackObject) {
+            const db = await initDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(trackObject);
+            return new Promise((resolve) => tx.oncomplete = () => resolve());
+        }
+
+        async function removeTrackFromDB(id) {
+            const db = await initDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+            return new Promise(resolve => tx.oncomplete = () => resolve());
+        }
+
+        async function clearTracksDB() {
+            const db = await initDB();
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).clear();
+            return new Promise(resolve => tx.oncomplete = () => resolve());
+        }
+
+        async function loadTracksFromDB() {
+            const db = await initDB();
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const request = tx.objectStore(STORE_NAME).getAll();
+            return new Promise((resolve) => {
+                request.onsuccess = () => resolve(request.result || []);
+            });
+        }
+
+        function saveSettings() {
+            const currentTrack = (state.currentIndex >= 0 && state.playlist[state.currentIndex]) ? state.playlist[state.currentIndex] : null;
+            const settings = {
+                currentIndex: state.currentIndex,
+                currentTrackId: currentTrack ? currentTrack.id : state.currentTrackId,
+                isShuffle: state.isShuffle,
+                repeatMode: state.repeatMode,
+                currentTime: state.audio && !isNaN(state.audio.currentTime) ? state.audio.currentTime : (state.pendingSeekTime || 0),
+                sortBy: state.sortBy
+            };
+            localStorage.setItem('tedMusicSettings', JSON.stringify(settings));
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem('tedMusicSettings');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.currentIndex = parsed.currentIndex !== undefined ? parsed.currentIndex : -1;
+                    state.currentTrackId = parsed.currentTrackId || null;
+                    state.isShuffle = parsed.isShuffle || false;
+                    state.repeatMode = parsed.repeatMode || 0;
+                    state.pendingSeekTime = parsed.currentTime || 0;
+                    state.sortBy = parsed.sortBy || 'name-asc';
+                    if (DOM.sortOptionSelect) {
+                        DOM.sortOptionSelect.value = state.sortBy;
+                    }
+                    updateShuffleUI();
+                    updateRepeatUI();
+                } catch (e) {
+                    console.error("Setting load error", e);
+                }
+            }
+        }
+
+        function updateShuffleUI() {
+            if (state.isShuffle) {
+                DOM.btnShuffle.classList.remove('text-gray-500');
+                DOM.btnShuffle.classList.add('text-cyan-400');
+            } else {
+                DOM.btnShuffle.classList.remove('text-cyan-400');
+                DOM.btnShuffle.classList.add('text-gray-500');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            if (toastTimer) clearTimeout(toastTimer);
+            DOM.toastMsg.textContent = msg;
+            DOM.toastMsg.classList.remove('opacity-0');
+            toastTimer = setTimeout(() => {
+                DOM.toastMsg.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds) || seconds < 0) return "00:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function formatFileName(filename) {
+            if (!filename) return "";
+            return filename.replace(/\.[^/.]+$/, "");
+        }
+
+        function shuffleArray(array) {
+            let currentPlaying = state.currentIndex >= 0 ? array[state.currentIndex] : null;
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            if (currentPlaying) {
+                state.currentIndex = array.findIndex(item => item.id === currentPlaying.id);
+            }
+            saveTracksToDB(state.playlist);
+        }
+
+        function sortPlaylist() {
+            if (state.playlist.length === 0) return;
+
+            const activeId = state.currentTrackId || ((state.currentIndex >= 0 && state.playlist[state.currentIndex]) ? state.playlist[state.currentIndex].id : null);
+
+            state.playlist.sort((a, b) => {
+                const modDateA = a.lastModified || (a.file ? a.file.lastModified : 0) || 0;
+                const modDateB = b.lastModified || (b.file ? b.file.lastModified : 0) || 0;
+                const albumA = (a.album || '').trim();
+                const albumB = (b.album || '').trim();
+                const artistA = (a.artist || '').trim();
+                const artistB = (b.artist || '').trim();
+                const nameA = a.name || '';
+                const nameB = b.name || '';
+                
+                if (state.sortBy === 'name-asc') {
+                    return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                } else if (state.sortBy === 'artist-asc') {
+                    if (!artistA && !artistB) return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                    if (!artistA) return 1;
+                    if (!artistB) return -1;
+                    const comp = artistA.localeCompare(artistB, 'ko', { numeric: true, sensitivity: 'base' });
+                    return comp !== 0 ? comp : nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                } else if (state.sortBy === 'album-asc') {
+                    if (!albumA && !albumB) return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                    if (!albumA) return 1;
+                    if (!albumB) return -1;
+                    const comp = albumA.localeCompare(albumB, 'ko', { numeric: true, sensitivity: 'base' });
+                    return comp !== 0 ? comp : nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                } else if (state.sortBy === 'modified-desc') {
+                    if (!modDateA && !modDateB) return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                    if (!modDateA) return 1;
+                    if (!modDateB) return -1;
+                    if (modDateA === modDateB) return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                    return modDateB - modDateA;
+                } else if (state.sortBy === 'modified-asc') {
+                    if (!modDateA && !modDateB) return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                    if (!modDateA) return 1;
+                    if (!modDateB) return -1;
+                    if (modDateA === modDateB) return nameA.localeCompare(nameB, 'ko', { numeric: true, sensitivity: 'base' });
+                    return modDateA - modDateB;
+                }
+                return 0;
+            });
+            
+            // 정렬 후 바뀐 순서대로 DB 및 설정에 즉시 영구 저장
+            saveTracksToDB(state.playlist);
+
+            if (activeId) {
+                const foundIndex = state.playlist.findIndex(track => track.id === activeId);
+                if (foundIndex !== -1) {
+                    state.currentIndex = foundIndex;
+                }
+            }
+        }
+
+        function updatePlaylistUI() {
+            DOM.playlistCount.textContent = state.playlist.length;
+            
+            if (state.playlist.length > 0) {
+                DOM.playlistBadge.textContent = state.playlist.length;
+                DOM.playlistBadge.classList.remove('hidden');
+            } else {
+                DOM.playlistBadge.classList.add('hidden');
+            }
+            
+            if (state.playlist.length === 0) {
+                DOM.playlistContainer.innerHTML = `
+                    <li class="p-4 text-center text-gray-500 mt-10">
+                        <div class="w-12 h-12 mx-auto bg-slate-900 rounded-full flex items-center justify-center mb-3 border border-white/10">
+                            <i class="fas fa-music text-xl opacity-50 text-cyan-400"></i>
+                        </div>
+                        <p class="font-medium text-gray-300 text-sm">목록이 비어있습니다.</p>
+                        <p class="text-xs mt-1 text-gray-500">상단의 폴더 아이콘을 눌러<br>음악을 추가하세요.</p>
+                    </li>`;
+                return;
+            }
+
+            DOM.playlistContainer.innerHTML = '';
+            state.playlist.forEach((track, index) => {
+                const isActive = index === state.currentIndex;
+                const li = document.createElement('li');
+                li.id = `playlist-item-${index}`;
+                li.className = `flex items-center justify-between p-2.5 mb-2 rounded-xl cursor-pointer transition-colors ${isActive ? 'bg-cyan-500/10 border border-cyan-500/30' : 'hover:bg-slate-900/60'}`;
+                
+                const metaDetail = [track.artist, track.album].filter(Boolean).join(' • ');
+                const subText = metaDetail ? `<span class="text-[10px] text-gray-500 block truncate font-normal">${metaDetail}</span>` : '';
+
+                li.innerHTML = `
+                    <div class="flex items-center overflow-hidden flex-1">
+                        <div class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center mr-3 flex-shrink-0 border border-white/10 ${isActive ? 'text-cyan-400' : 'text-gray-500'}">
+                            ${isActive && state.isPlaying ? '<i class="fas fa-chart-simple text-xs animate-pulse"></i>' : '<i class="fas fa-music text-xs"></i>'}
+                        </div>
+                        <div class="truncate pr-3">
+                            <p class="truncate text-xs sm:text-sm font-medium ${isActive ? 'text-cyan-400 font-bold' : 'text-gray-200'}">${formatFileName(track.name)}</p>
+                            ${subText}
+                        </div>
+                    </div>
+                    <button class="text-gray-500 hover:text-rose-400 p-2 ml-1 delete-btn rounded-full hover:bg-slate-800" data-index="${index}">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                `;
+                
+                li.addEventListener('click', (e) => {
+                    if(!e.target.closest('.delete-btn')) {
+                        playTrack(index);
+                        togglePlaylist(false);
+                    }
+                });
+
+                const deleteBtn = li.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    removeTrack(index);
+                });
+
+                DOM.playlistContainer.appendChild(li);
+            });
+        }
+
+        function scrollToCurrentTrack() {
+            if (state.currentIndex < 0 || state.playlist.length === 0) return;
+            
+            const activeItem = document.getElementById(`playlist-item-${state.currentIndex}`);
+            const container = DOM.playlistContainer;
+            
+            if (activeItem && container) {
+                const containerHeight = container.clientHeight;
+                const itemTop = activeItem.offsetTop;
+                const itemHeight = activeItem.offsetHeight;
+                
+                const targetScrollTop = itemTop - (containerHeight / 2) + (itemHeight / 2);
+                
+                container.scrollTo({
+                    top: Math.max(0, targetScrollTop),
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function updateRepeatUI() {
+            if (state.repeatMode === 0) {
+                DOM.btnRepeat.classList.remove('text-cyan-400');
+                DOM.btnRepeat.classList.add('text-gray-500');
+                DOM.repeatOneBadge.classList.add('hidden');
+            } else if (state.repeatMode === 1) {
+                DOM.btnRepeat.classList.remove('text-gray-500');
+                DOM.btnRepeat.classList.add('text-cyan-400');
+                DOM.repeatOneBadge.classList.add('hidden');
+            } else if (state.repeatMode === 2) {
+                DOM.btnRepeat.classList.remove('text-gray-500');
+                DOM.btnRepeat.classList.add('text-cyan-400');
+                DOM.repeatOneBadge.classList.remove('hidden');
+            }
+        }
+
+        function updatePlayPauseUI() {
+            if (state.isPlaying) {
+                DOM.playPauseIcon.className = 'fas fa-pause text-base';
+                DOM.vinylDisc.classList.remove('paused-spin');
+                DOM.vinylDisc.classList.add('animate-spin-slow');
+                DOM.neonRing.classList.add('playing');
+                if ('mediaSession' in navigator) {
+                    navigator.mediaSession.playbackState = 'playing';
+                }
+            } else {
+                DOM.playPauseIcon.className = 'fas fa-play text-base ml-0.5';
+                DOM.vinylDisc.classList.add('paused-spin');
+                DOM.neonRing.classList.remove('playing');
+                if ('mediaSession' in navigator) {
+                    navigator.mediaSession.playbackState = 'paused';
+                }
+            }
+            updatePlaylistUI(); 
+            updateMediaSession();
+        }
+
+        function resetUI() {
+            DOM.songTitle.textContent = "음악을 선택해주세요";
+            DOM.songArtist.textContent = "기기의 폴더에서 노래를 불러오세요";
+            DOM.currentTime.textContent = "00:00";
+            DOM.totalTime.textContent = "00:00";
+            DOM.progressBar.value = 0;
+            DOM.progressBar.disabled = true;
+            DOM.albumCover.style.display = 'none';
+            DOM.albumCover.src = '';
+            DOM.lyricsContent.innerHTML = '가사 정보가 없습니다.';
+            state.parsedLyrics = [];
+            state.lastLyricIndex = -1;
+            updatePlayPauseUI();
+        }
+
+        function preFetchMetadata(file, trackObj) {
+            return new Promise((resolve) => {
+                if (file && file.lastModified) {
+                    trackObj.lastModified = file.lastModified;
+                }
+                
+                if (!window.jsmediatags || !file) return resolve();
+                
+                try {
+                    window.jsmediatags.read(file, {
+                        onSuccess: function(tag) {
+                            if (tag.tags) {
+                                if (tag.tags.album) trackObj.album = tag.tags.album;
+                                if (tag.tags.artist) trackObj.artist = tag.tags.artist;
+                            }
+                            resolve();
+                        },
+                        onError: function() {
+                            resolve();
+                        }
+                    });
+                } catch (e) {
+                    resolve();
+                }
+            });
+        }
+
+        function parseMetadata(file, trackObj) {
+            if (!window.jsmediatags || !file) {
+                DOM.lyricsContent.innerHTML = '<p class="text-gray-500">가사 정보를 불러올 수 없습니다.</p>';
+                return;
+            }
+            
+            try {
+                window.jsmediatags.read(file, {
+                    onSuccess: function(tag) {
+                        const tags = tag.tags;
+                        
+                        if (tags.title) DOM.songTitle.textContent = tags.title;
+                        if (tags.artist) {
+                            DOM.songArtist.textContent = tags.artist;
+                            if (trackObj) trackObj.artist = tags.artist;
+                        }
+                        if (tags.album && trackObj) {
+                            trackObj.album = tags.album;
+                        }
+                        if (trackObj) updateTrackInDB(trackObj);
+                        
+                        if (tags.picture) {
+                            let base64String = "";
+                            for (let i = 0; i < tags.picture.data.length; i++) {
+                                base64String += String.fromCharCode(tags.picture.data[i]);
+                            }
+                            const base64 = "data:" + tags.picture.format + ";base64," + window.btoa(base64String);
+                            DOM.albumCover.src = base64;
+                            DOM.albumCover.style.display = 'block';
+                            setTimeout(() => DOM.albumCover.classList.remove('opacity-0'), 50);
+                        } else {
+                            DOM.albumCover.style.display = 'none';
+                            DOM.albumCover.src = '';
+                        }
+                        
+                        state.parsedLyrics = [];
+                        let lyricsText = "";
+                        if (tags.lyrics) lyricsText = tags.lyrics.lyrics || tags.lyrics;
+                        else if (tags.USLT) lyricsText = tags.USLT[0]?.text || tags.USLT.text || "";
+
+                        if (typeof lyricsText === 'string' && lyricsText.trim().length > 0) {
+                            parseLRC(lyricsText);
+                        } else {
+                            DOM.lyricsContent.innerHTML = '<p class="text-gray-500">등록된 가사 정보가 없습니다.</p>';
+                        }
+                        
+                        updateMediaSession();
+                    },
+                    onError: function() {
+                        DOM.albumCover.style.display = 'none';
+                        DOM.albumCover.src = '';
+                        DOM.lyricsContent.innerHTML = '<p class="text-gray-500">가사 정보를 읽을 수 없습니다.</p>';
+                        updateMediaSession();
+                    }
+                });
+            } catch (err) {
+                console.warn("jsmediatags error:", err);
+            }
+        }
+
+        function parseLRC(text) {
+            const lines = text.split('\n');
+            state.parsedLyrics = [];
+            let hasTimestamps = false;
+
+            lines.forEach(line => {
+                const timeMatches = [...line.matchAll(/\[(\d{2,}):(\d{2})(?:\.(\d{2,3}))?\]/g)];
+                const textMatch = line.replace(/\[\d{2,}:\d{2}(?:\.\d{2,3})?\]/g, '').trim();
+
+                if (timeMatches.length > 0) {
+                    hasTimestamps = true;
+                    timeMatches.forEach(m => {
+                        const min = parseInt(m[1], 10);
+                        const sec = parseInt(m[2], 10);
+                        const ms = m[3] ? parseInt(m[3].padEnd(3, '0'), 10) : 0;
+                        const timeInSeconds = (min * 60) + sec + (ms / 1000);
+                        if (textMatch) state.parsedLyrics.push({ time: timeInSeconds, text: textMatch });
+                    });
+                }
+            });
+
+            if (hasTimestamps) {
+                state.parsedLyrics.sort((a, b) => a.time - b.time);
+                renderSyncedLyrics();
+            } else {
+                DOM.lyricsContent.innerHTML = lines.map(l => `<p class="mb-2">${l || '<br>'}</p>`).join('');
+                state.parsedLyrics = [];
+            }
+        }
+
+        function renderSyncedLyrics() {
+            DOM.lyricsContent.innerHTML = '';
+            state.parsedLyrics.forEach((lyric, index) => {
+                const p = document.createElement('p');
+                p.className = 'lyric-line mb-3 text-gray-400 cursor-pointer hover:text-gray-200 w-full break-words';
+                p.style.lineHeight = '1.4';
+                p.id = `lyric-${index}`;
+                p.textContent = lyric.text;
+                p.addEventListener('click', () => {
+                    state.audio.currentTime = lyric.time;
+                    if(!state.isPlaying) playTrack();
+                });
+                DOM.lyricsContent.appendChild(p);
+            });
+        }
+
+        function updateLyricsHighlight(currentTime) {
+            if (state.parsedLyrics.length === 0) return;
+            let currentIndex = -1;
+            for (let i = 0; i < state.parsedLyrics.length; i++) {
+                if (currentTime >= state.parsedLyrics[i].time - 0.3) currentIndex = i;
+                else break;
+            }
+
+            if (currentIndex !== state.lastLyricIndex) {
+                document.querySelectorAll('.lyric-line').forEach(el => el.classList.remove('lyric-active'));
+                if (currentIndex !== -1) {
+                    const activeEl = document.getElementById(`lyric-${currentIndex}`);
+                    if (activeEl) {
+                        activeEl.classList.add('lyric-active');
+                        if (!DOM.inlineLyricsView.classList.contains('hidden')) scrollToActiveLyric();
+                    }
+                }
+                state.lastLyricIndex = currentIndex;
+            }
+        }
+
+        function loadTrack(index, autoPlay = true, seekTime = 0) {
+            if (index < 0 || index >= state.playlist.length) return;
+            
+            const track = state.playlist[index];
+            state.currentIndex = index;
+            state.currentTrackId = track.id;
+            state.pendingSeekTime = seekTime;
+            saveSettings();
+            
+            if (state.currentObjectUrl) {
+                URL.revokeObjectURL(state.currentObjectUrl);
+                state.currentObjectUrl = null;
+            }
+            
+            if (track.file) {
+                state.currentObjectUrl = URL.createObjectURL(track.file);
+                state.audio.src = state.currentObjectUrl;
+                state.audio.load();
+                parseMetadata(track.file, track);
+            }
+            
+            DOM.songTitle.textContent = formatFileName(track.name);
+            DOM.songArtist.textContent = track.artist || "로딩 중...";
+            DOM.albumCover.style.display = 'none';
+            DOM.albumCover.classList.add('opacity-0');
+            DOM.lyricsContent.innerHTML = '<p class="text-gray-500">정보 분석 중...</p>';
+            state.parsedLyrics = [];
+            state.lastLyricIndex = -1;
+            
+            DOM.progressBar.disabled = false;
+            updatePlaylistUI();
+            
+            if (autoPlay) playTrack(index);
+        }
+
+        function playTrack(index = null) {
+            if (state.playlist.length === 0) return;
+            if (index !== null && index !== state.currentIndex) loadTrack(index, false);
+            else if (state.currentIndex === -1) loadTrack(0, false);
+            
+            state.wasInterrupted = false;
+
+            state.audio.play().then(() => {
+                state.isPlaying = true;
+                updatePlayPauseUI();
+            }).catch((err) => {
+                console.warn("Playback prevented:", err);
+                state.isPlaying = false;
+                updatePlayPauseUI();
+            });
+        }
+
+        function pauseTrack(isInterrupted = false) {
+            state.audio.pause();
+            state.isPlaying = false;
+            state.wasInterrupted = isInterrupted;
+            saveSettings();
+            updatePlayPauseUI();
+        }
+
+        state.audio.addEventListener('pause', () => {
+            if (state.isPlaying) {
+                state.isPlaying = false;
+                state.wasInterrupted = true;
+                updatePlayPauseUI();
+            }
+        });
+
+        window.addEventListener('focus', () => {
+            if (state.wasInterrupted && !state.isPlaying && state.currentIndex >= 0) {
+                playTrack();
+            }
+        });
+
+        const saveCurrentStateOnExit = () => {
+            saveSettings();
+        };
+
+        window.addEventListener('pagehide', saveCurrentStateOnExit);
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                if (state.wasInterrupted && !state.isPlaying && state.currentIndex >= 0) {
+                    playTrack();
+                }
+            } else if (document.visibilityState === 'hidden') {
+                saveSettings();
+            }
+        });
+
+        function togglePlayPause() {
+            if (state.playlist.length === 0) {
+                showToast("음악을 먼저 추가해주세요");
+                return;
+            }
+            if (state.isPlaying) pauseTrack(false);
+            else playTrack();
+        }
+
+        function nextTrack() {
+            if (state.playlist.length === 0) return;
+            if (state.isShuffle) {
+                let nextIdx = state.currentIndex;
+                while (nextIdx === state.currentIndex && state.playlist.length > 1) {
+                    nextIdx = Math.floor(Math.random() * state.playlist.length);
+                }
+                playTrack(nextIdx);
+            } else {
+                let nextIdx = (state.currentIndex + 1) % state.playlist.length;
+                playTrack(nextIdx);
+            }
+        }
+
+        function prevTrack() {
+            if (state.playlist.length === 0) return;
+            if (state.audio.currentTime > 3) {
+                state.audio.currentTime = 0;
+            } else {
+                let prevIdx = state.currentIndex - 1;
+                if (prevIdx < 0) prevIdx = state.playlist.length - 1;
+                playTrack(prevIdx);
+            }
+        }
+
+        async function removeTrack(index) {
+            const trackToRemove = state.playlist[index];
+            state.playlist.splice(index, 1);
+            await removeTrackFromDB(trackToRemove.id);
+
+            if (index === state.currentIndex) {
+                if (state.playlist.length === 0) {
+                    pauseTrack();
+                    if (state.currentObjectUrl) {
+                        URL.revokeObjectURL(state.currentObjectUrl);
+                        state.currentObjectUrl = null;
+                    }
+                    state.audio.src = '';
+                    state.currentIndex = -1;
+                    state.currentTrackId = null;
+                    resetUI();
+                } else {
+                    const nextIdx = index >= state.playlist.length ? 0 : index;
+                    playTrack(nextIdx);
+                }
+            } else if (index < state.currentIndex) {
+                state.currentIndex--;
+            }
+            await saveTracksToDB(state.playlist);
+            saveSettings();
+            updatePlaylistUI();
+        }
+
+        let lastSavedSec = -1;
+
+        state.audio.addEventListener('loadedmetadata', () => {
+            DOM.totalTime.textContent = formatTime(state.audio.duration);
+            DOM.progressBar.max = state.audio.duration;
+
+            if (state.pendingSeekTime > 0 && state.pendingSeekTime < state.audio.duration) {
+                state.audio.currentTime = state.pendingSeekTime;
+                DOM.currentTime.textContent = formatTime(state.pendingSeekTime);
+                DOM.progressBar.value = state.pendingSeekTime;
+                updateLyricsHighlight(state.pendingSeekTime);
+                state.pendingSeekTime = 0;
+            }
+            updateMediaSessionPositionState();
+        });
+
+        state.audio.addEventListener('timeupdate', () => {
+            if (!state.isDragging) {
+                DOM.currentTime.textContent = formatTime(state.audio.currentTime);
+                DOM.progressBar.value = state.audio.currentTime;
+            }
+
+            const currentSec = Math.floor(state.audio.currentTime);
+            if (currentSec !== lastSavedSec && state.currentIndex >= 0) {
+                lastSavedSec = currentSec;
+                saveSettings();
+                updateMediaSessionPositionState();
+            }
+
+            updateLyricsHighlight(state.audio.currentTime);
+        });
+
+        state.audio.addEventListener('ended', () => {
+            if (state.repeatMode === 2) {
+                state.audio.currentTime = 0;
+                playTrack(state.currentIndex);
+            } else if (state.repeatMode === 0 && state.currentIndex === state.playlist.length - 1 && !state.isShuffle) {
+                pauseTrack();
+                state.audio.currentTime = 0;
+            } else {
+                nextTrack();
+            }
+        });
+
+        DOM.progressBar.addEventListener('input', () => {
+            state.isDragging = true;
+            DOM.currentTime.textContent = formatTime(DOM.progressBar.value);
+        });
+        DOM.progressBar.addEventListener('change', () => {
+            state.audio.currentTime = DOM.progressBar.value;
+            state.isDragging = false;
+            saveSettings();
+            updateMediaSessionPositionState();
+        });
+
+        DOM.btnPlayPause.addEventListener('click', togglePlayPause);
+        DOM.btnNext.addEventListener('click', nextTrack);
+        DOM.btnPrev.addEventListener('click', prevTrack);
+
+        DOM.btnShuffle.addEventListener('click', () => {
+            state.isShuffle = !state.isShuffle;
+            updateShuffleUI();
+            saveSettings();
+            showToast(state.isShuffle ? "셔플 켜짐" : "셔플 꺼짐");
+        });
+
+        DOM.btnHeaderShuffle.addEventListener('click', async () => {
+            if (state.playlist.length <= 1) {
+                showToast("섞을 곡이 부족합니다");
+                return;
+            }
+            shuffleArray(state.playlist);
+            await saveTracksToDB(state.playlist);
+            saveSettings();
+            updatePlaylistUI();
+            showToast("목록 무작위 섞기 완료");
+        });
+
+        DOM.sortOptionSelect.addEventListener('change', async (e) => {
+            state.sortBy = e.target.value;
+            sortPlaylist();
+            await saveTracksToDB(state.playlist);
+            saveSettings();
+            updatePlaylistUI();
+            showToast("목록 정렬 완료");
+        });
+
+        function toggleLyrics() {
+            const isHidden = DOM.inlineLyricsView.classList.contains('hidden');
+            if (isHidden) {
+                DOM.inlineLyricsView.classList.remove('hidden');
+                setTimeout(() => {
+                    DOM.inlineLyricsView.classList.remove('opacity-0');
+                    scrollToActiveLyric();
+                }, 10);
+            } else {
+                DOM.inlineLyricsView.classList.add('opacity-0');
+                setTimeout(() => DOM.inlineLyricsView.classList.add('hidden'), 300);
+            }
+        }
+        
+        function scrollToActiveLyric() {
+            if (state.lastLyricIndex !== -1 && state.lastLyricIndex !== undefined) {
+                const activeEl = document.getElementById(`lyric-${state.lastLyricIndex}`);
+                const scrollContainer = DOM.lyricsScroll;
+                if (activeEl && scrollContainer) {
+                    const containerRect = scrollContainer.getBoundingClientRect();
+                    const activeRect = activeEl.getBoundingClientRect();
+                    const offset = (activeRect.top - containerRect.top) + scrollContainer.scrollTop - (scrollContainer.clientHeight / 2) + (activeRect.height / 2);
+                    scrollContainer.scrollTo({ top: offset, behavior: 'smooth' });
+                }
+            }
+        }
+        
+        DOM.discContainer.addEventListener('click', toggleLyrics);
+        DOM.inlineLyricsView.addEventListener('click', toggleLyrics);
+
+        DOM.btnRepeat.addEventListener('click', () => {
+            state.repeatMode = (state.repeatMode + 1) % 3;
+            updateRepeatUI();
+            saveSettings();
+            const msgs = ["반복 꺼짐", "전체 반복", "한 곡 반복"];
+            showToast(msgs[state.repeatMode]);
+        });
+
+        DOM.btnLoadMusic.addEventListener('click', () => DOM.fileInput.click());
+
+        DOM.fileInput.addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files).filter(file => file.type.startsWith('audio/'));
+            if (files.length === 0) return;
+
+            const wasEmpty = state.playlist.length === 0;
+            const now = Date.now();
+            const newTracks = files.map((file, idx) => ({
+                id: (now + idx) + '_' + Math.random().toString(36).substring(2, 9) + '_' + file.name,
+                name: file.name,
+                file: file,
+                addedAt: now + idx,
+                lastModified: file.lastModified || now,
+                album: '',
+                artist: '',
+                order: state.playlist.length + idx
+            }));
+
+            await Promise.all(newTracks.map(track => preFetchMetadata(track.file, track)));
+
+            state.playlist = [...state.playlist, ...newTracks];
+            
+            sortPlaylist();
+            
+            try {
+                showToast(`${newTracks.length}곡 추가 완료`);
+            } catch (err) {
+                showToast("저장소 저장 오류 발생");
+            }
+
+            updatePlaylistUI();
+
+            if (wasEmpty && state.playlist.length > 0) {
+                loadTrack(0, false);
+                DOM.songTitle.textContent = formatFileName(state.playlist[0].name);
+                DOM.songArtist.textContent = "재생 버튼을 눌러 시작하세요";
+            }
+            
+            DOM.fileInput.value = '';
+        });
+
+        function togglePlaylist(forceState, updateHistory = true) {
+            const isOpen = DOM.playlistView.classList.contains('playlist-open');
+            const shouldOpen = forceState !== undefined ? forceState : !isOpen;
+
+            if (!shouldOpen) {
+                DOM.playlistView.classList.remove('playlist-open');
+                DOM.playlistView.classList.add('playlist-closed');
+                DOM.playlistBackdrop.classList.add('hidden');
+                setTimeout(() => {
+                    DOM.playlistBackdrop.classList.remove('opacity-100');
+                    DOM.playlistBackdrop.classList.add('opacity-0');
+                }, 10);
+
+                if (isPlaylistHistoryPushed && updateHistory) {
+                    isPlaylistHistoryPushed = false;
+                    history.back();
+                }
+            } else {
+                DOM.playlistView.classList.remove('playlist-closed');
+                DOM.playlistView.classList.add('playlist-open');
+                DOM.playlistBackdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    DOM.playlistBackdrop.classList.remove('opacity-0');
+                    DOM.playlistBackdrop.classList.add('opacity-100');
+                    scrollToCurrentTrack();
+                }, 150);
+
+                if (!isPlaylistHistoryPushed && updateHistory) {
+                    isPlaylistHistoryPushed = true;
+                    history.pushState({ playlistOpen: true }, '');
+                }
+            }
+        }
+
+        DOM.btnTogglePlaylist.addEventListener('click', () => togglePlaylist());
+        DOM.btnClosePlaylist.addEventListener('click', () => togglePlaylist(false));
+
+        function showConfirmModal() {
+            if(state.playlist.length === 0) {
+                showToast("비울 목록이 없습니다");
+                return;
+            }
+            DOM.confirmModal.classList.remove('hidden');
+            DOM.confirmModal.classList.add('flex');
+            setTimeout(() => {
+                DOM.confirmModal.classList.remove('opacity-0');
+                DOM.confirmModalBox.classList.remove('scale-95');
+                DOM.confirmModalBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function hideConfirmModal() {
+            DOM.confirmModal.classList.add('opacity-0');
+            DOM.confirmModalBox.classList.remove('scale-100');
+            DOM.confirmModalBox.classList.add('scale-95');
+            setTimeout(() => {
+                DOM.confirmModal.classList.add('hidden');
+                DOM.confirmModal.classList.remove('flex');
+            }, 300);
+        }
+
+        DOM.btnClearPlaylistBtn.addEventListener('click', showConfirmModal);
+        DOM.btnCancelClear.addEventListener('click', hideConfirmModal);
+        
+        DOM.btnConfirmClear.addEventListener('click', async () => {
+            hideConfirmModal();
+            state.playlist = [];
+            await clearTracksDB();
+            
+            pauseTrack();
+            if (state.currentObjectUrl) {
+                URL.revokeObjectURL(state.currentObjectUrl);
+                state.currentObjectUrl = null;
+            }
+            state.audio.src = '';
+            state.currentIndex = -1;
+            state.currentTrackId = null;
+            saveSettings();
+            resetUI();
+            updatePlaylistUI();
+            showToast("플레이리스트가 초기화되었습니다");
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            initMediaSession();
+            try {
+                loadSettings();
+                const storedTracks = await loadTracksFromDB();
+                
+                if (storedTracks && storedTracks.length > 0) {
+                    // DB에 저장된 인덱스 order 순서 그대로 복원 (앱 켤 때 강제 재정렬 금지)
+                    storedTracks.sort((a, b) => (a.order !== undefined ? a.order : 0) - (b.order !== undefined ? b.order : 0));
+                    state.playlist = storedTracks;
+                    
+                    if (state.currentTrackId) {
+                        const targetIdx = state.playlist.findIndex(track => track.id === state.currentTrackId);
+                        if (targetIdx !== -1) {
+                            state.currentIndex = targetIdx;
+                        }
+                    }
+
+                    updatePlaylistUI();
+                    
+                    if (state.currentIndex >= 0 && state.currentIndex < state.playlist.length) {
+                        const savedTime = state.pendingSeekTime;
+                        loadTrack(state.currentIndex, false, savedTime);
+                        DOM.songArtist.textContent = "Offline Library (재개 대기중)";
+                    } else {
+                        state.currentIndex = -1;
+                        resetUI();
+                    }
+                } else {
+                    updatePlaylistUI();
+                }
+            } catch (error) {
+                console.error("Initialization error:", error);
+                DOM.loadingIndicator.innerHTML = '<p class="text-rose-400 text-xs">데이터를 불러오는 데 실패했습니다.</p>';
+            }
+        });
+
+        window.addEventListener('beforeunload', saveSettings);
     </script>
 </body>
 </html>
